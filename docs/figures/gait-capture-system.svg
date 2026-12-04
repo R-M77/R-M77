@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="472" viewBox="0 0 1040 472" role="img" aria-labelledby="title desc">
+<title id="title">Gait capture system</title>
+<desc id="desc">A schematic of the fall-detection research workflow. Networked cameras and RFID sensors supply recordings and sensor data. A hardware trigger provides a timing reference. Synchronized video, images, and sensor data are organized for OpenCV gait analysis and fall-detection research.</desc>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<rect x="1" y="1" width="1038" height="470" rx="16" fill="#F8FAFC" stroke="#CCD8E3" stroke-width="2"/>
+<text x="36" y="59" fill="#172434" font-size="42" font-weight="780" text-anchor="start">Gait capture system</text>
+<text x="36" y="93" fill="#46586B" font-size="24" font-weight="520" text-anchor="start">Toronto Rehab (UHN) · Fall-detection research</text>
+<rect x="36" y="126" width="316" height="278" rx="11" fill="#FFFFFF" stroke="#CCD8E3" stroke-width="1.5"/>
+<text x="59" y="169" fill="#172434" font-size="26" font-weight="750" text-anchor="start">Capture network</text>
+<path d="M 59 184 H 329" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="385" y="126" width="300" height="278" rx="11" fill="#FFFFFF" stroke="#CCD8E3" stroke-width="1.5"/>
+<text x="408" y="169" fill="#172434" font-size="26" font-weight="750" text-anchor="start">Record &amp; align</text>
+<path d="M 408 184 H 662" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="718" y="126" width="286" height="278" rx="11" fill="#FFFFFF" stroke="#CCD8E3" stroke-width="1.5"/>
+<text x="741" y="169" fill="#172434" font-size="26" font-weight="750" text-anchor="start">OpenCV analysis</text>
+<path d="M 741 184 H 981" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="58" y="204" width="24" height="17" rx="3" fill="#FFFFFF" stroke="#314B81" stroke-width="2"/>
+<path d="M 82 209 l 9 -4 v 15 l -9 -4" fill="none" stroke="#314B81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="103" y="204" width="24" height="17" rx="3" fill="#FFFFFF" stroke="#314B81" stroke-width="2"/>
+<path d="M 127 209 l 9 -4 v 15 l -9 -4" fill="none" stroke="#314B81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 70 222 V 232 H 115 V 222 M 92.5 232 v 8" fill="none" stroke="#314B81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92.5" cy="240" r="3.2" fill="#314B81" stroke="none" stroke-width="1"/>
+<rect x="73" y="271" width="30" height="27" rx="5" fill="#FFFFFF" stroke="#314B81" stroke-width="2"/>
+<circle cx="88" cy="284.5" r="2.5" fill="#314B81" stroke="none" stroke-width="1"/>
+<path d="M 82 279 q -5 5.5 0 11 M 94 279 q 5 5.5 0 11 M 78 276 q -7 8.5 0 17 M 98 276 q 7 8.5 0 17" fill="none" stroke="#314B81" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 59 359 h 15 v -18 h 12 v 18 h 18 v -18 h 12 v 18 h 18" fill="none" stroke="#314B81" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="151" y="218" fill="#172434" font-size="19" font-weight="710" text-anchor="start">Networked cameras</text>
+<text x="151" y="242" fill="#46586B" font-size="17" font-weight="510" text-anchor="start">Video and images</text>
+<text x="151" y="281" fill="#172434" font-size="19" font-weight="710" text-anchor="start">RFID sensors</text>
+<text x="151" y="305" fill="#46586B" font-size="17" font-weight="510" text-anchor="start">Sensor events</text>
+<text x="151" y="347" fill="#172434" font-size="19" font-weight="710" text-anchor="start">Hardware trigger</text>
+<text x="151" y="371" fill="#46586B" font-size="17" font-weight="510" text-anchor="start">Timing reference</text>
+<path d="M 357 264 H 378 M 372 258 L 378 264 L 372 270" fill="none" stroke="#314B81" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 410 216 H 653" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 410 240 H 653" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="204" width="18" height="21" rx="3" fill="#DCE7F4" stroke="#314B81" stroke-width="1.7"/>
+<rect x="521.5" y="204" width="18" height="21" rx="3" fill="#DCE7F4" stroke="#314B81" stroke-width="1.7"/>
+<rect x="630" y="204" width="18" height="21" rx="3" fill="#DCE7F4" stroke="#314B81" stroke-width="1.7"/>
+<circle cx="422" cy="240" r="4.3" fill="#145D54" stroke="none" stroke-width="1"/>
+<circle cx="529.5" cy="240" r="4.3" fill="#145D54" stroke="none" stroke-width="1"/>
+<circle cx="636" cy="240" r="4.3" fill="#145D54" stroke="none" stroke-width="1"/>
+<path d="M 529.5 198 V 251" fill="none" stroke="#314B81" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="409" y="286" fill="#172434" font-size="20" font-weight="670" text-anchor="start">Capture video and images</text>
+<text x="409" y="322" fill="#172434" font-size="19" font-weight="610" text-anchor="start">Align frames and sensor data</text>
+<text x="409" y="358" fill="#172434" font-size="20" font-weight="670" text-anchor="start">Organize recordings</text>
+<path d="M 690 264 H 711 M 705 258 L 711 264 L 705 270" fill="none" stroke="#314B81" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 744 249 H 975" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 744 233 C 785.58 235, 790.2 205, 845.64 208 S 910.3199999999999 242, 975 217" fill="none" stroke="#145D54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="744" cy="233" r="4.6" fill="#FFFFFF" stroke="#145D54" stroke-width="2"/>
+<circle cx="845.64" cy="208" r="4.6" fill="#FFFFFF" stroke="#145D54" stroke-width="2"/>
+<circle cx="975" cy="217" r="4.6" fill="#FFFFFF" stroke="#145D54" stroke-width="2"/>
+<text x="744" y="286" fill="#172434" font-size="20" font-weight="670" text-anchor="start">Extract gait features</text>
+<path d="M 744 309 H 977" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="744" y="347" fill="#145D54" font-size="20" font-weight="720" text-anchor="start">Fall-detection research</text>
+<text x="36" y="442" fill="#46586B" font-size="20" font-weight="520" text-anchor="start">System overview · device layout and timing are schematic</text>
+</g>
+</svg>

@@ -12,6 +12,7 @@
   h1 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.2; margin: 1rem 0; }
   a { color: var(--link); text-underline-offset: .18em; }
   #screen img, video { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+  #screen .diagram img { max-height: none; }
   button, select { font: inherit; padding: .4rem .65rem; }
   .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
   select { max-width: 100%; }
@@ -40,8 +41,8 @@ const items = {
   banner: {title:"Profile banner", image:"hello.gif", still:"hello-still.png", alt:"Armin Eshaghi — AI/ML systems engineer. From models to machines.", repo:"R-M77"},
   control: {title:"Microsurgery feedback loop", figure:"control-loop", alt:"Live microscope footage shows the controller tracking tool position and correcting its motion.", repo:"Automated_Microsurgery"},
   clip: {title:"Microscope tracking clip", video:"./microsurgery-clip.mp4", repo:"Automated_Microsurgery"},
-  fusion: {title:"Tensor fusion and memory traffic", figure:"tensor-fusion", alt:"Fusing bias addition with ReLU removes a store and load, reducing modeled traffic from 248 to 184 bytes.", repo:"mlir-cost-model-lab"},
-  gait: {title:"Gait capture for fall detection in an elder care home", figure:"gait-capture", alt:"A full walking stride repeats. Four camera frames sample the stride, and a moving point traces the bend of the highlighted knee.", repo:"gait-capture-demo", figureBase:"https://raw.githubusercontent.com/R-M77/gait-capture-demo/ea5c6bf5fd6c70b6c73ec5ebce3fe66ed96d8c96/figures/"},
+  fusion: {title:"Tensor fusion and memory traffic", diagram:"tensor-memory-traffic", alt:"Separate bias addition and ReLU write and read a 32-byte intermediate. Fusion removes those transfers, reducing modeled traffic from 248 to 184 bytes with the same 64 scalar operations.", repo:"mlir-cost-model-lab"},
+  gait: {title:"Gait capture for fall-detection research", diagram:"gait-capture-system", alt:"Networked cameras and RFID sensors feed a recording workflow with hardware trigger timing. Synchronized video, images, and sensor data are organized for gait analysis with OpenCV and fall-detection research.", repo:"gait-capture-demo"},
   cast: {title:"JetsonCast signal path", figure:"jetsoncast", alt:"The phone sends cast commands to the Jetson, which sends video and audio to the TV.", repo:"JetsonCast"},
   jetson: {title:"JetsonCast · 27-second demo", video:jetson+"demo-landscape.mp4", repo:"JetsonCast"},
   vertical: {title:"JetsonCast · vertical demo", video:jetson+"demo-vertical.mp4", repo:"JetsonCast"}
@@ -64,7 +65,21 @@ function loadItem() {
   project.textContent = "View project on GitHub";
   screen.replaceChildren();
   message.textContent = "";
-  motion.hidden = Boolean(item.video);
+  motion.hidden = Boolean(item.video || item.diagram);
+  if (item.diagram) {
+    const picture = document.createElement("picture");
+    picture.className = "diagram";
+    const compact = document.createElement("source");
+    compact.media = "(max-width: 550px)";
+    compact.srcset = "./figures/" + item.diagram + "-compact.svg";
+    const image = new Image();
+    image.src = "./figures/" + item.diagram + ".svg";
+    image.alt = item.alt;
+    image.addEventListener("error",()=>{message.textContent="The diagram could not load. Reload to try again."});
+    picture.append(compact,image);
+    screen.append(picture);
+    return;
+  }
   if (item.video) {
     const video = document.createElement("video");
     video.controls = true;

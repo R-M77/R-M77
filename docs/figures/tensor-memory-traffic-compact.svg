@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="601" viewBox="0 0 540 601" role="img" aria-labelledby="title desc">
+<title id="title">Fuse bias add + ReLU</title>
+<desc id="desc">A matmul, bias add, and ReLU graph has a 2 by 4 float32 intermediate between the last two operations. The separate plan writes and reads its 32 bytes. The fused plan skips both transfers. Whole-graph modeled traffic falls from 248 to 184 bytes, saving 64 bytes or 25.8 percent, with 64 scalar operations in both plans.</desc>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<rect x="1" y="1" width="538" height="599" rx="16" fill="#F8FAFC" stroke="#CCD8E3" stroke-width="2"/>
+<text x="26" y="52" fill="#172434" font-size="34" font-weight="780" text-anchor="start">Fuse bias add + ReLU</text>
+<text x="26" y="84" fill="#46586B" font-size="22" font-weight="520" text-anchor="start">Matmul → bias add → ReLU</text>
+<path d="M 26 106 H 514" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="143" fill="#172434" font-size="22" font-weight="720" text-anchor="start">Separate operations</text>
+<rect x="26" y="192" width="106" height="55" rx="8" fill="#FFFFFF" stroke="#CCD8E3" stroke-width="1.5"/>
+<text x="79.0" y="226.3" fill="#172434" font-size="20" font-weight="700" text-anchor="middle">Bias add</text>
+<rect x="190" y="165" width="158" height="105" rx="8" fill="#F6E5BD" stroke="#D0AC68" stroke-width="1.5"/>
+<text x="269.0" y="191" fill="#754812" font-size="17" font-weight="730" text-anchor="middle">32 B intermediate</text>
+<rect x="239.0" y="202" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="255.0" y="202" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="271.0" y="202" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="287.0" y="202" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="239.0" y="218" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="255.0" y="218" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="271.0" y="218" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<rect x="287.0" y="218" width="12" height="12" rx="2" fill="#D8AF61" stroke="#754812" stroke-width="0.8"/>
+<text x="269.0" y="257" fill="#754812" font-size="16" font-weight="620" text-anchor="middle">2 × 4 float32</text>
+<rect x="408" y="192" width="106" height="55" rx="8" fill="#FFFFFF" stroke="#CCD8E3" stroke-width="1.5"/>
+<text x="461.0" y="226.3" fill="#172434" font-size="20" font-weight="700" text-anchor="middle">ReLU</text>
+<text x="160.5" y="187" fill="#754812" font-size="16" font-weight="730" text-anchor="middle">32 B</text>
+<text x="160.5" y="205" fill="#754812" font-size="15" font-weight="580" text-anchor="middle">write</text>
+<path d="M 137 222 H 184 M 178 216 L 184 222 L 178 228" fill="none" stroke="#754812" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="377.5" y="187" fill="#754812" font-size="16" font-weight="730" text-anchor="middle">32 B</text>
+<text x="377.5" y="205" fill="#754812" font-size="15" font-weight="580" text-anchor="middle">read</text>
+<path d="M 353 222 H 402 M 396 216 L 402 222 L 396 228" fill="none" stroke="#754812" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="307" fill="#172434" font-size="22" font-weight="720" text-anchor="start">Fused operation</text>
+<rect x="26" y="322" width="488" height="52" rx="8" fill="#E1F2ED" stroke="#145D54" stroke-width="1.5"/>
+<text x="270.0" y="356.16" fill="#145D54" font-size="24" font-weight="700" text-anchor="middle">Bias add + ReLU</text>
+<path d="M 26 397 H 514" fill="none" stroke="#CCD8E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="429" fill="#172434" font-size="22" font-weight="710" text-anchor="start">Modeled bytes across the graph</text>
+<text x="26" y="471" fill="#172434" font-size="18" font-weight="630" text-anchor="start">Separate</text>
+<rect x="124" y="448" width="190.0" height="34" rx="2" fill="#DCE7F4" stroke="none" stroke-width="1.5"/>
+<rect x="314.0" y="448" width="120.0" height="34" rx="2" fill="#F2D8A9" stroke="none" stroke-width="1.5"/>
+<text x="219.0" y="471" fill="#314B81" font-size="16" font-weight="660" text-anchor="middle">152 read</text>
+<text x="374.0" y="471" fill="#754812" font-size="16" font-weight="660" text-anchor="middle">96 write</text>
+<text x="446.0" y="472" fill="#172434" font-size="19" font-weight="740" text-anchor="start">248 B</text>
+<text x="26" y="515" fill="#172434" font-size="18" font-weight="630" text-anchor="start">Fused</text>
+<rect x="124" y="492" width="150.0" height="34" rx="2" fill="#DCE7F4" stroke="none" stroke-width="1.5"/>
+<rect x="274.0" y="492" width="80.0" height="34" rx="2" fill="#F2D8A9" stroke="none" stroke-width="1.5"/>
+<text x="199.0" y="515" fill="#314B81" font-size="16" font-weight="660" text-anchor="middle">120 read</text>
+<text x="314.0" y="515" fill="#754812" font-size="16" font-weight="660" text-anchor="middle">64 write</text>
+<text x="366.0" y="516" fill="#172434" font-size="19" font-weight="740" text-anchor="start">184 B</text>
+<text x="26" y="565" fill="#145D54" font-size="26" font-weight="760" text-anchor="start">64 B less · 25.8%</text>
+<text x="26" y="587" fill="#46586B" font-size="17" font-weight="580" text-anchor="start">64 scalar operations in both plans</text>
+</g>
+</svg>
