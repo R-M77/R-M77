@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --bg:#fdfcf8; --ink:#102529; --sub:#455a60; --line:#b2c7c3; --accent:#00665d;
+  font: 17px/1.55 system-ui, sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#0c191d; --ink:#f2f5ef; --sub:#b8c8c8; --line:#395358; --accent:#9de6cf }
+}
+* { box-sizing:border-box }
+body { max-width:69rem; padding:0 clamp(1rem, 4vw, 3rem) 3rem; margin:auto; background:var(--bg); color:var(--ink) }
+a, summary { color:var(--accent); text-underline-offset:.2em; font-weight:600 }
+a:hover, summary:hover { text-decoration:underline }
+:focus-visible { outline:3px solid #db7217; outline-offset:4px }
+header, header nav, .controls, #extras { display:flex; flex-wrap:wrap; gap:.7rem 1.4rem; align-items:center }
+header { justify-content:space-between; border-bottom:2px solid var(--ink); padding:1rem 0 }
+header a, #projects a { text-decoration:none }
+.name { font-size:1.4rem; font-weight:780; letter-spacing:-.04em; color:var(--ink) }
+main { display:grid; grid-template-columns:minmax(0,1fr) 13rem; gap:3rem; align-items:start; margin-top:2.5rem }
+#projects { grid-column:2; grid-row:1; border-left:1px solid var(--line); padding-left:1.3rem }
+#projects a { display:block; padding:.75rem .6rem; border-bottom:1px solid var(--line); color:var(--ink) }
+#projects a[aria-current] { background:#00655b; color:white; border-color:transparent }
+article { grid-column:1; grid-row:1; min-width:0 }
+h1, h2 { margin:0; line-height:1.1; text-wrap:balance; letter-spacing:-.04em }
+h1 { font-size:clamp(1.85rem,4vw,2.55rem) }
+h2 { font-size:1.15rem; padding-bottom:1rem; color:var(--accent) }
+#intro { max-width:65ch; color:var(--sub); margin:.8rem 0 1.4rem; font-size:1.08rem }
+video, img { display:block; width:100%; height:auto; max-height:70vh; object-fit:contain }
+video { background:#071012 }
+.diagram img { max-height:none }
+.grids { display:grid; grid-template-columns:1fr 1fr; background:#06262d; color:#fdfcf8; padding:1.2rem .4rem; font-weight:650; text-align:center; border-radius:.4rem }
+.grids div + div { border-left:1px solid #396166 }
+.grids svg { display:block; max-width:18rem; width:100%; margin:auto }
+.grids span { font: .92rem ui-monospace,monospace; color:#ade9ce }
+#corrected { cursor:crosshair; touch-action:none }
+.controls, #extras:not(:empty) { margin-top:1rem }
+input { flex:1; min-width:6rem; accent-color:var(--accent); cursor:pointer }
+output { font-variant-numeric:tabular-nums; color:var(--accent); font-weight:700 }
+button { color:var(--accent); background:transparent; border:1px solid; padding:.4rem .75rem; border-radius:.25rem; font:inherit }
+button, summary { cursor:pointer }
+#readout { font-size:.94rem; color:var(--sub) }
+#message:empty { display:none }
+footer { border-top:1px solid var(--line); margin-top:1.25rem; padding-top:1rem }
+@media (max-width:850px) {
+  main { display:block; margin-top:0 }
+  #projects { display:flex; gap:.25rem; flex-wrap:wrap; padding:.8rem 0 1.3rem; border:none }
+  #projects h2 { display:none }
+  #projects a { padding:.4rem .5rem; border:none; font-size:.88rem }
+}
+@media (max-width:520px) {
+  :root { font-size:16px }
+  .grids { font-size:.92rem }
+  .grids span { font-size:.79rem }
+  .controls { gap:.3rem .8rem }
+  .controls label { width:100% }
+  header nav { gap:1rem }
+}
+@media (scripting:none) { #lens, #intro, #projects { display:none } }

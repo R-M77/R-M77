@@ -1,0 +1,129 @@
+const github = "https://github.com/R-M77/";
+const assets = "https://raw.githubusercontent.com/R-M77/R-M77/main/assets/";
+const jetson = "https://raw.githubusercontent.com/R-M77/JetsonCast/b7670309d9d972963afda0f91640bddec4719c20/assets/previews/";
+const items = {
+  lens: {},
+  gait: {
+    title: "Matching frames to sensor readings",
+    intro: "At Toronto Rehab, I synchronized cameras and sensor readings for gait analysis. The Python example uses synthetic timestamps to show what happens when a motion sample is missing.",
+    diagram: "gait-capture-system",
+    alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research.",
+    repo: "gait-capture-demo#use-the-timing-example", action: "Try matching a frame in Python"
+  },
+  fusion: {
+    title: "Where did the 64 bytes go?",
+    intro: "Eight float32 values take up 32 bytes. Combining bias addition and ReLU avoids writing them out and reading them back. The result is a count of logical transfers in this graph.",
+    diagram: "tensor-memory-traffic",
+    alt: "Modeled traffic falls from 248 to 184 bytes with 64 scalar operations in both plans.",
+    repo: "mlir-cost-model-lab#run-a-reproducible-example", action: "Reproduce the byte counts"
+  },
+  clip: {
+    title: "Tracking a tool under the microscope",
+    intro: "Follow the green box in this six-second recording from my graduate research. The tool approaches the red target as the controller corrects its motion.",
+    video: "./microsurgery-clip.mp4", repo: "Automated_Microsurgery#try-template-matching",
+    action: "Try the OpenCV tracker", links: [["Feedback loop", "?play=control"], ["Research note", "./notes/microscope-feedback/"]]
+  },
+  control: {
+    group: "clip", title: "Visual feedback in robotic positioning",
+    intro: "Each microscope frame supplies a new estimate of the tool’s position. The controller uses the gap between the tool and target to correct the next move.",
+    figure: "control-loop", alt: "Microscope footage and the cycle of tracking, correction and observation.",
+    repo: "Automated_Microsurgery", links: [["Watch the original clip", "?play=clip"]]
+  },
+  jetson: {
+    title: "Casting to an older TV",
+    intro: "I used a Jetson Orin Nano as a Linux receiver. My phone controls playback while VacuumTube runs on the Jetson, which sends video and sound to the TV.",
+    video: jetson + "demo-landscape.mp4", repo: "JetsonCast#quick-start", action: "Set up a receiver on Ubuntu",
+    links: [["Vertical video", "?play=vertical"], ["Signal path", "?play=cast"]]
+  },
+  vertical: {
+    group: "jetson", title: "JetsonCast in portrait",
+    intro: "A phone-sized version of the receiver demo.",
+    video: jetson + "demo-vertical.mp4", repo: "JetsonCast", links: [["Landscape video", "?play=jetson"]]
+  },
+  cast: {
+    group: "jetson", title: "How JetsonCast connects",
+    intro: "The phone sends commands over the network. The receiver handles playback and sends video and audio to the TV.",
+    figure: "jetsoncast", alt: "The signal path from phone to receiver to television.",
+    repo: "JetsonCast", links: [["Watch the demo", "?play=jetson"]]
+  },
+  banner: {
+    title: "Original profile animation", intro: "An earlier animated introduction to my engineering work.",
+    image: "hello", alt: "Armin Eshaghi, AI/ML systems engineer.", repo: "R-M77"
+  }
+};
+
+function displayProject() {
+  const id = new URLSearchParams(location.search).get("play");
+  const key = Object.hasOwn(items, id) ? id : "lens";
+  const item = items[key];
+  const active = document.querySelector('#projects a[href="?play=' + (item.group || key) + '"]');
+  if (active) active.setAttribute("aria-current", "page");
+  if (key === "lens") return startLens();
+
+  const get = id => document.getElementById(id);
+  const stage = get("screen");
+  const extras = get("extras");
+  stage.replaceChildren();
+  document.title = item.title + " · Armin Eshaghi";
+  get("title").textContent = item.title;
+  get("intro").textContent = item.intro;
+  get("project").href = github + item.repo;
+  get("project").textContent = item.action || "View project on GitHub";
+  for (const [label, url] of item.links || []) {
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.href = url;
+    extras.append(link);
+  }
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function failed() {
+    get("message").textContent = "This media couldn’t load. Open the project below for the source material.";
+  }
+  if (item.video) {
+    const video = document.createElement("video");
+    video.controls = video.playsInline = video.muted = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", item.title);
+    video.onerror = failed;
+    video.src = item.video;
+    stage.append(video);
+    if (!reduced) video.play().catch(() => {
+      if (!video.error) get("message").textContent = "Select Play to start the video.";
+    });
+    video.onplaying = () => { get("message").textContent = ""; };
+    return;
+  }
+  const picture = document.createElement("picture");
+  const small = document.createElement("source");
+  small.media = "(max-width: 550px)";
+  const img = new Image();
+  img.alt = item.alt;
+  img.onerror = failed;
+  if (!item.image) picture.append(small);
+  picture.append(img);
+  stage.append(picture);
+  if (item.diagram) {
+    picture.className = "diagram";
+    small.srcset = "./figures/" + item.diagram + "-compact.svg";
+    img.src = "./figures/" + item.diagram + ".svg";
+    return;
+  }
+  const button = document.createElement("button");
+  extras.prepend(button);
+  let playing = !reduced;
+  function animate() {
+    if (item.image) {
+      img.src = assets + item.image + (playing ? ".gif" : "-still.png");
+    } else {
+      const prefix = assets + "figures/" + item.figure;
+      const suffix = playing ? ".svg" : "-still.svg";
+      small.srcset = prefix + "-compact" + suffix;
+      img.src = prefix + suffix;
+    }
+    button.textContent = playing ? "Stop animation" : "Play animation";
+  }
+  button.onclick = () => { playing = !playing; animate(); };
+  animate();
+}
+
+displayProject();

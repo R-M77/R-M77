@@ -1,122 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project demos · Armin Eshaghi</title>
-<style>
-  :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; --ink: #20262b; --bg: #fff; --link: #17672e; --line: #b7c5bb; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #e6edf3; --bg: #0d1117; --link: #92e798; --line: #48574d; } }
-  body { margin: 0; color: var(--ink); background: var(--bg); }
-  main { max-width: 56rem; margin: clamp(1rem, 6vh, 4rem) auto; padding: 0 1.25rem; }
-  h1 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.2; margin: 1rem 0; }
-  a { color: var(--link); text-underline-offset: .18em; }
-  #screen img, video { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
-  #screen .diagram img { max-height: none; }
-  button, select { font: inherit; padding: .4rem .65rem; }
-  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
-  select { max-width: 100%; }
-  details { margin-top: 1rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lens correction · Armin Eshaghi</title>
+  <meta name="description" content="Explore camera geometry, gait capture, tensor memory traffic and robotic vision through interactive examples and research footage by Armin Eshaghi.">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script src="./lens.js" defer></script>
+  <script src="./projects.js" defer></script>
 </head>
 <body>
+<header>
+  <a href="./" class="name">Armin Eshaghi</a>
+  <nav aria-label="About Armin">
+    <a href="https://github.com/R-M77">GitHub</a>
+    <a href="https://github.com/R-M77/Resume/blob/main/Publications.md">Publications</a>
+    <a href="https://github.com/R-M77/Resume/blob/main/Resume_Armin_Eshaghi.pdf">Résumé</a>
+  </nav>
+</header>
 <main>
-<a href="https://github.com/R-M77">Back to GitHub profile</a>
-<h1 id="title">Project demos</h1>
-<div id="screen"></div>
-<p id="message" role="status"></p>
-<div class="controls">
-  <button id="motion" type="button" hidden>Stop animation</button>
-  <label for="media">View</label>
-  <select id="media"></select>
-</div>
-<a id="project" href="https://github.com/R-M77">View project on GitHub</a>
-<noscript><p>JavaScript is required to switch demos. The JetsonCast demo is available below.</p><video controls playsinline preload="metadata" src="https://raw.githubusercontent.com/R-M77/JetsonCast/b7670309d9d972963afda0f91640bddec4719c20/assets/previews/demo-landscape.mp4"></video></noscript>
+  <nav id="projects" aria-label="Projects">
+    <h2>Projects</h2>
+    <a href="?play=lens">Lens correction</a>
+    <a href="?play=gait">Gait capture</a>
+    <a href="?play=fusion">Tensor fusion</a>
+    <a href="?play=clip">Robotic vision</a>
+    <a href="?play=jetson">JetsonCast</a>
+  </nav>
+  <article>
+    <h1 id="title">How a camera grid straightens out</h1>
+    <p id="intro">Pick a point on the corrected grid. The orange dot on the left shows where to sample the camera image to get that pixel.</p>
+    <div id="screen">
+      <section id="lens" aria-label="Radial distortion explorer">
+        <div class="grids">
+          <div>Camera image<svg id="camera" viewBox="-112 -112 224 224" aria-hidden="true"></svg><span id="source"></span></div>
+          <div>Corrected grid<svg id="corrected" viewBox="-112 -112 224 224" aria-hidden="true"></svg><span id="target"></span></div>
+        </div>
+        <div class="controls">
+          <label for="strength">Barrel distortion <output id="k" for="strength"></output></label>
+          <input type="range" id="strength" min="0" max="0.14" step="0.01" value="0.13">
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <p id="readout" role="status"></p>
+        <details>
+          <summary>How the mapping works</summary>
+          <p>Each axis runs from −1 to 1, with the origin at the center and positive y pointing down. For a corrected point <var>(x, y)</var>, calculate <code>s = 1 − k(x² + y²)</code> and sample the camera image at <var>(sx, sy)</var>.</p>
+          <p>Set distortion to zero and the grids match. At the center the mapping stays fixed for every setting. The slider stops at 0.14 to keep the radial mapping increasing all the way to the corners.</p>
+          <p>This is a synthetic illustration of inverse image mapping. A real lens needs calibration and a resampling method for fractional pixels.</p>
+        </details>
+      </section>
+    </div>
+    <div id="extras"></div>
+    <p id="message" role="status"></p>
+    <footer><a id="project" href="https://github.com/R-M77/R-M77/blob/main/docs/lens.js">Read the JavaScript</a></footer>
+    <noscript>
+      <p>Enable JavaScript for interactive examples or open the project material directly.</p>
+      <a href="./figures/gait-capture-system.svg">Gait diagram</a> ·
+      <a href="./figures/tensor-memory-traffic.svg">Tensor diagram</a> ·
+      <a href="./notes/microscope-feedback/">Microscope footage</a> ·
+      <a href="https://github.com/R-M77/JetsonCast">JetsonCast</a>
+    </noscript>
+  </article>
 </main>
-<script>
-const profile = "https://github.com/R-M77";
-const figures = "https://raw.githubusercontent.com/R-M77/R-M77/cd5552cf2a05dbf1cc6c1d2500a9d9362c71f230/assets/";
-const jetson = "https://raw.githubusercontent.com/R-M77/JetsonCast/b7670309d9d972963afda0f91640bddec4719c20/assets/previews/";
-const items = {
-  banner: {title:"Profile banner", image:"hello.gif", still:"hello-still.png", alt:"Armin Eshaghi — AI/ML systems engineer. From models to machines.", repo:"R-M77"},
-  control: {title:"Microsurgery feedback loop", figure:"control-loop", alt:"Live microscope footage shows the controller tracking tool position and correcting its motion.", repo:"Automated_Microsurgery"},
-  clip: {title:"Microscope tracking clip", video:"./microsurgery-clip.mp4", repo:"Automated_Microsurgery"},
-  fusion: {title:"Tensor fusion and memory traffic", diagram:"tensor-memory-traffic", alt:"Separate bias addition and ReLU write and read a 32-byte intermediate. Fusion removes those transfers, reducing modeled traffic from 248 to 184 bytes with the same 64 scalar operations.", repo:"mlir-cost-model-lab"},
-  gait: {title:"Gait capture for fall-detection research", diagram:"gait-capture-system", alt:"Networked cameras and RFID sensors feed a recording workflow with hardware trigger timing. Synchronized video, images, and sensor data are organized for gait analysis with OpenCV and fall-detection research.", repo:"gait-capture-demo"},
-  cast: {title:"JetsonCast signal path", figure:"jetsoncast", alt:"The phone sends cast commands to the Jetson, which sends video and audio to the TV.", repo:"JetsonCast"},
-  jetson: {title:"JetsonCast · 27-second demo", video:jetson+"demo-landscape.mp4", repo:"JetsonCast"},
-  vertical: {title:"JetsonCast · vertical demo", video:jetson+"demo-vertical.mp4", repo:"JetsonCast"}
-};
-const media = document.querySelector("#media");
-const title = document.querySelector("#title");
-const screen = document.querySelector("#screen");
-const message = document.querySelector("#message");
-const motion = document.querySelector("#motion");
-const project = document.querySelector("#project");
-for (const [id,item] of Object.entries(items)) media.add(new Option(item.title,id));
-function loadItem() {
-  const key = new URLSearchParams(location.search).get("play");
-  const selected = Object.hasOwn(items,key) ? key : "banner";
-  const item = items[selected];
-  media.value = selected;
-  title.textContent = item.title;
-  document.title = item.title+" · Armin Eshaghi";
-  project.href = profile+"/"+item.repo;
-  project.textContent = "View project on GitHub";
-  screen.replaceChildren();
-  message.textContent = "";
-  motion.hidden = Boolean(item.video || item.diagram);
-  if (item.diagram) {
-    const picture = document.createElement("picture");
-    picture.className = "diagram";
-    const compact = document.createElement("source");
-    compact.media = "(max-width: 550px)";
-    compact.srcset = "./figures/" + item.diagram + "-compact.svg";
-    const image = new Image();
-    image.src = "./figures/" + item.diagram + ".svg";
-    image.alt = item.alt;
-    image.addEventListener("error",()=>{message.textContent="The diagram could not load. Reload to try again."});
-    picture.append(compact,image);
-    screen.append(picture);
-    return;
-  }
-  if (item.video) {
-    const video = document.createElement("video");
-    video.controls = true;
-    video.playsInline = true;
-    video.muted = true;
-    video.setAttribute("aria-label",item.title);
-    video.preload = "metadata";
-    video.addEventListener("error",()=>{message.textContent="The video could not load. Reload to try again."});
-    video.src = item.video;
-    screen.append(video);
-    video.play().catch(()=>{if(video.isConnected && !video.error) message.textContent="Press Play in the video controls."});
-    video.addEventListener("playing",()=>{message.textContent=""});
-    return;
-  }
-  const compact = matchMedia("(max-width: 550px)").matches ? "-compact" : "";
-  const figureBase = item.figureBase || figures+"figures/";
-  const animated = item.image ? figures+item.image : figureBase+item.figure+compact+".svg";
-  const still = item.still ? figures+item.still : figureBase+item.figure+compact+"-still.svg";
-  const image = new Image();
-  image.alt = item.alt;
-  screen.append(image);
-  let playing = Boolean(key) || !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function render() {
-    image.src = playing ? animated : still;
-    motion.textContent = playing ? "Stop animation" : "Play animation";
-  }
-  motion.onclick = ()=>{playing=!playing;render()};
-  render();
-}
-media.onchange = ()=>{
-  const url=new URL(location.href);
-  url.searchParams.set("play",media.value);
-  history.pushState(null,"",url);
-  loadItem();
-};
-window.addEventListener("popstate",loadItem);
-loadItem();
-</script>
 </body>
 </html>

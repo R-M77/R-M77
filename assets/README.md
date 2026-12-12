@@ -1,5 +1,21 @@
 # Profile assets
 
+## Lens correction
+
+The responsive mastheads `vision.svg` and `vision-compact.svg` show the same
+synthetic grid and point as the [interactive example](../docs/lens.js).
+The grid uses a single radial coefficient of 0.13. Both grids in the banner
+are scaled to the same outer width for legibility. The interactive version
+uses one shared coordinate system so the sampling offset can be inspected.
+
+To run locally, open `docs/index.html` in a browser. Click or drag on the
+right grid or focus it and use the arrow keys. Home centers the probe.
+Run `node --test tests/lens.test.js` from the repository root to check the
+mapping with Node.js 20 or newer. The math uses synthetic coordinates and
+does not depend on a specific camera or calibration file.
+
+## Earlier banner and research footage
+
 - `hello.gif`: Custom profile introduction using Armin Eshaghi's existing public GitHub avatar. The animation cycles through “AI/ML Systems Engineer” and “From models to machines” with typing, reading pauses, and deletion. No external animation service is required.
 - `hello-still.png`: Static alternative for visitors who prefer reduced motion.
 - `microsurgery.gif`: Supplementary Video 1 from [R-M77/Automated_Microsurgery](https://github.com/R-M77/Automated_Microsurgery/blob/main/Supplementary%20Video%201.mp4), presented as a lightweight six-second excerpt at its original playback speed. Only the black letterbox bars are cropped. The tracking overlays come from the source footage.
