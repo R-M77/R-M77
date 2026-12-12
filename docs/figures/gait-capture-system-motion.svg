@@ -1,0 +1,416 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="740" viewBox="0 0 1040 740" role="img" aria-labelledby="title desc">
+<title id="title">Gait capture system</title>
+<desc id="desc">A schematic of the fall-detection research workflow. Networked cameras and RFID sensors supply recordings and sensor data. A hardware trigger provides a timing reference. Synchronized video, images, and sensor data are organized for OpenCV gait analysis and fall-detection research. The synthetic demo pairs four timestamps with knee flexion angles of 7, 20.89, 26.33 and 60.76 degrees.</desc>
+<style>
+:root{color-scheme:light dark;--ink:#19251e;--muted:#44594d;--line:#b7cabe;--card:#ffffff;--paper:#f6f9f6;--read:#15597b;--green:#146431;--wash:#def3e2;--gold:#794508;--cell:#fff1d3;--bluebar:#d2eaf8;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
+@media(prefers-color-scheme:dark){:root{--ink:#edf5ef;--muted:#b9cbbf;--line:#425b4e;--card:#17211e;--paper:#0d1117;--read:#a6dcff;--green:#91ed9a;--wash:#173925;--gold:#ffce79;--cell:#372b16;--bluebar:#15364c;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
+</style>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<rect x="1" y="1" width="1038" height="738" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+<text x="36" y="56" fill="var(--ink)" font-size="40" font-weight="780" text-anchor="start">Gait capture system</text>
+<text x="36" y="90" fill="var(--muted)" font-size="24" font-weight="520" text-anchor="start">Toronto Rehab (UHN) · Fall-detection research</text>
+<rect x="36" y="116" width="310" height="258" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="57" y="157" fill="var(--ink)" font-size="26" font-weight="750" text-anchor="start">Capture network</text>
+<path d="M 57 172 H 325" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="116" width="308" height="258" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="397" y="157" fill="var(--ink)" font-size="26" font-weight="750" text-anchor="start">Record &amp; align</text>
+<path d="M 397 172 H 663" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="714" y="116" width="290" height="258" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="735" y="157" fill="var(--ink)" font-size="26" font-weight="750" text-anchor="start">OpenCV analysis</text>
+<path d="M 735 172 H 983" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="54" y="191" width="24" height="17" rx="3" fill="var(--card)" stroke="var(--read)" stroke-width="2"/>
+<path d="M 78 196 l 9 -4 v 15 l -9 -4" fill="none" stroke="var(--read)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="99" y="191" width="24" height="17" rx="3" fill="var(--card)" stroke="var(--read)" stroke-width="2"/>
+<path d="M 123 196 l 9 -4 v 15 l -9 -4" fill="none" stroke="var(--read)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 66 209 V 219 H 111 V 209 M 88.5 219 v 8" fill="none" stroke="var(--read)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88.5" cy="227" r="3.2" fill="var(--read)" stroke="none" stroke-width="1"/>
+<rect x="69" y="253" width="30" height="27" rx="5" fill="var(--card)" stroke="var(--read)" stroke-width="2"/>
+<circle cx="84" cy="266.5" r="2.5" fill="var(--read)" stroke="none" stroke-width="1"/>
+<path d="M 78 261 q -5 5.5 0 11 M 90 261 q 5 5.5 0 11 M 74 258 q -7 8.5 0 17 M 94 258 q 7 8.5 0 17" fill="none" stroke="var(--read)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 55 335 h 15 v -18 h 12 v 18 h 18 v -18 h 12 v 18 h 18" fill="none" stroke="var(--read)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="144" y="204" fill="var(--ink)" font-size="19" font-weight="700" text-anchor="start">Networked cameras</text>
+<text x="144" y="228" fill="var(--muted)" font-size="18" font-weight="510" text-anchor="start">Video and images</text>
+<text x="144" y="264" fill="var(--ink)" font-size="19" font-weight="700" text-anchor="start">RFID sensors</text>
+<text x="144" y="288" fill="var(--muted)" font-size="18" font-weight="510" text-anchor="start">Sensor events</text>
+<text x="144" y="324" fill="var(--ink)" font-size="19" font-weight="700" text-anchor="start">Hardware trigger</text>
+<text x="144" y="348" fill="var(--muted)" font-size="18" font-weight="510" text-anchor="start">Timing reference</text>
+<path d="M 350 245 H 371 M 365 239 L 371 245 L 365 251" fill="none" stroke="var(--read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 398 210 H 658" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 398 234 H 658" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406" y="198" width="18" height="21" rx="3" fill="var(--bluebar)" stroke="var(--read)" stroke-width="1.7"/>
+<rect x="518.0" y="198" width="18" height="21" rx="3" fill="var(--bluebar)" stroke="var(--read)" stroke-width="1.7"/>
+<rect x="635" y="198" width="18" height="21" rx="3" fill="var(--bluebar)" stroke="var(--read)" stroke-width="1.7"/>
+<circle cx="410" cy="234" r="4.3" fill="var(--green)" stroke="none" stroke-width="1"/>
+<circle cx="526.0" cy="234" r="4.3" fill="var(--green)" stroke="none" stroke-width="1"/>
+<circle cx="641" cy="234" r="4.3" fill="var(--green)" stroke="none" stroke-width="1"/>
+<path d="M 526.0 192 V 245" fill="none" stroke="var(--read)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="398" y="279" fill="var(--ink)" font-size="20" font-weight="620" text-anchor="start">Align frames with readings</text>
+<text x="398" y="312" fill="var(--ink)" font-size="20" font-weight="620" text-anchor="start">on a shared clock</text>
+<text x="398" y="346" fill="var(--ink)" font-size="20" font-weight="620" text-anchor="start">Organize recordings</text>
+<path d="M 688 245 H 709 M 703 239 L 709 245 L 703 251" fill="none" stroke="var(--read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 777.0 225.8 L 777.1 246.7 L 768.0 265.5 L 773.7 266.1" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 778.2 204.4 L 782.1 215.3 L 789.7 223.3" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 777.0 225.8 L 784.4 245.4 L 789.3 265.7 L 795.0 264.5" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 777.0 225.8 L 778.2 204.4" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="779.9" cy="194.5" r="5.1" fill="var(--ink)" stroke="none" stroke-width="1"/>
+<circle cx="784.4" cy="245.4" r="4" fill="var(--gold)" stroke="var(--card)" stroke-width="1.2"/>
+<path d="M 778.2 204.4 L 774.3 215.3 L 773.2 226.3" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 859.0 225.0 L 866.0 244.7 L 852.2 260.4 L 857.6 262.5" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 860.2 203.5 L 860.9 215.1 L 865.3 225.2" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 859.0 225.0 L 863.7 245.4 L 860.7 266.0 L 866.5 266.0" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 859.0 225.0 L 860.2 203.5" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="861.9" cy="193.7" r="5.1" fill="var(--ink)" stroke="none" stroke-width="1"/>
+<circle cx="863.7" cy="245.4" r="4" fill="var(--gold)" stroke="var(--card)" stroke-width="1.2"/>
+<path d="M 860.2 203.5 L 859.4 215.1 L 862.1 225.8" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 941.0 225.0 L 945.7 245.4 L 942.7 266.0 L 948.5 266.0" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 942.2 203.5 L 941.4 215.1 L 944.1 225.8" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 941.0 225.0 L 948.0 244.7 L 934.2 260.4 L 939.6 262.5" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 941.0 225.0 L 942.2 203.5" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="943.9" cy="193.7" r="5.1" fill="var(--ink)" stroke="none" stroke-width="1"/>
+<circle cx="948.0" cy="244.7" r="4" fill="var(--gold)" stroke="var(--card)" stroke-width="1.2"/>
+<path d="M 942.2 203.5 L 942.9 215.1 L 947.3 225.2" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="735" y="310" fill="var(--ink)" font-size="21" font-weight="660" text-anchor="start">Extract gait features</text>
+<text x="735" y="344" fill="var(--green)" font-size="21" font-weight="710" text-anchor="start">Fall-detection research</text>
+<g transform="translate(0 398)">
+  <path d="M36 0 H1004" fill="none" stroke="var(--line)" stroke-width="1.6" />
+  <text x="36" y="36" font-size="28" font-weight="640" text-anchor="start" fill="var(--ink)">Synthetic stride · knee flexion</text>
+  <text x="1004" y="36" font-size="20" font-weight="540" text-anchor="end" fill="var(--muted)">1 second of motion</text>
+  <rect x="36" y="58" width="225" height="246" rx="9" fill="#101d18" />
+  <path d="M55 68H45v10" fill="none" stroke="#72957e" stroke-width="2" />
+  <path d="M55 294H45v-10" fill="none" stroke="#72957e" stroke-width="2" />
+  <path d="M242 68H252v10" fill="none" stroke="#72957e" stroke-width="2" />
+  <path d="M242 294H252v-10" fill="none" stroke="#72957e" stroke-width="2" />
+  <path d="M48 284h201" stroke="#72957e" stroke-width="1.5" />
+  <g transform="translate(148.5 39.2) scale(1.53)">
+    <g transform="translate(0 87.327)">
+      <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="0 87.327;0 87.299;0 87.222;0 87.112;0 86.981;0 86.843;0 86.713;0 86.603;0 86.528;0 86.502;0 86.483;0 86.431;0 86.352;0 86.25;0 86.13;0 85.998;0 85.857;0 85.714;0 85.572;0 85.436;0 85.313;0 85.205;0 85.119;0 85.059;0 85.03;0 85.079;0 85.31;0 85.673;0 86.106;0 86.549;0 86.941;0 87.22;0 87.327;0 87.299;0 87.222;0 87.112;0 86.981;0 86.843;0 86.713;0 86.603;0 86.528;0 86.502;0 86.483;0 86.431;0 86.352;0 86.25;0 86.13;0 85.998;0 85.857;0 85.714;0 85.572;0 85.436;0 85.313;0 85.205;0 85.119;0 85.059;0 85.03;0 85.079;0 85.31;0 85.673;0 86.106;0 86.549;0 86.941;0 87.22;0 87.327" calcMode="linear" type="translate" />
+      <g transform="rotate(-0.313)">
+        <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="-0.313;-0.224;-0.906;-1.785;-2.437;-2.541;-1.809;-0.567;-1.045;-2.765;-4.961;-7.681;-10.525;-13.255;-15.609;-17.615;-19.548;-21.295;-22.754;-23.845;-24.517;-24.888;-25.55;-26.815;-27.839;-28.189;-28.043;-27.42;-26.556;-26.111;-25.037;-21.571;-20.675;-22.258;-22.155;-21.361;-20.301;-19.406;-19.084;-18.93;-18.781;-18.704;-18.495;-18.011;-17.306;-16.419;-15.373;-14.187;-12.875;-11.449;-9.914;-8.277;-6.539;-4.698;-2.742;-0.646;1.668;3.653;3.084;1.812;0.669;-0.179;-0.665;-0.732;-0.313" calcMode="linear" type="rotate" />
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#70887b" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(26.332)">
+            <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="26.332;27.808;30.597;33.556;35.911;37.185;37.027;36.102;38.198;42.481;47.489;52.611;56.975;60.092;61.47;61.398;60.763;59.516;57.644;55.178;52.207;48.876;45.18;42.036;38.246;33.375;28.114;22.835;18.329;16.247;14.103;7.564;7;11.913;13.368;13.417;12.964;12.92;14.136;15.732;17.334;19.073;20.556;21.504;22.022;22.179;22.022;21.585;20.894;19.968;18.82;17.46;15.891;14.107;12.09;9.786;7.042;4.963;8.018;12.502;16.744;20.401;23.317;25.351;26.332" calcMode="linear" type="rotate" />
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#70887b" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-20.019)">
+                <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="-20.019;-18.394;-15.454;-11.558;-7.284;-3.4;-0.772;-0.135;-1.352;-3.75;-6.529;-9.272;-12.189;-14.88;-16.933;-18.427;-19.79;-20.903;-21.672;-22.027;-21.923;-21.204;-19.13;-16.998;-14.633;-11.83;-8.901;-5.995;-3.471;-2.136;-1.065;2.007;1.675;-0.696;0.122;2.319;4.661;5.915;4.948;3.198;1.448;-0.369;-2.061;-3.493;-4.715;-5.76;-6.649;-7.398;-8.019;-8.519;-8.906;-9.183;-9.352;-9.41;-9.348;-9.14;-8.711;-8.616;-11.004;-13.914;-16.479;-18.491;-19.831;-20.386;-20.019" calcMode="linear" type="rotate" />
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#647b6f" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(2 -37)">
+        <g transform="rotate(-19.646)">
+          <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="-19.646;-19.918;-19.999;-19.888;-19.584;-19.093;-18.417;-17.564;-16.542;-15.36;-14.031;-12.566;-10.98;-9.289;-7.508;-5.655;-3.748;-1.804;0.157;2.117;4.056;5.956;7.799;9.566;11.242;12.809;14.253;15.559;16.716;17.712;18.537;19.184;19.646;19.918;19.999;19.888;19.584;19.093;18.417;17.564;16.542;15.36;14.031;12.566;10.98;9.289;7.508;5.655;3.748;1.804;-0.157;-2.117;-4.056;-5.956;-7.799;-9.566;-11.242;-12.809;-14.253;-15.559;-16.716;-17.712;-18.537;-19.184;-19.646" calcMode="linear" type="rotate" />
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#84998c" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-23.911)">
+              <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="-23.911;-23.98;-24;-23.972;-23.896;-23.773;-23.604;-23.391;-23.135;-22.84;-22.508;-22.142;-21.745;-21.322;-20.877;-20.414;-19.937;-19.451;-18.961;-18.471;-17.986;-17.511;-17.05;-16.608;-16.19;-15.798;-15.437;-15.11;-14.821;-14.572;-14.366;-14.204;-14.089;-14.02;-14;-14.028;-14.104;-14.227;-14.396;-14.609;-14.865;-15.16;-15.492;-15.858;-16.255;-16.678;-17.123;-17.586;-18.063;-18.549;-19.039;-19.529;-20.014;-20.489;-20.95;-21.392;-21.81;-22.202;-22.563;-22.89;-23.179;-23.428;-23.634;-23.796;-23.911" calcMode="linear" type="rotate" />
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#84998c" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-20.675)">
+        <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="-20.675;-22.258;-22.155;-21.361;-20.301;-19.406;-19.084;-18.93;-18.781;-18.704;-18.495;-18.011;-17.306;-16.419;-15.373;-14.187;-12.875;-11.449;-9.914;-8.277;-6.539;-4.698;-2.742;-0.646;1.668;3.653;3.084;1.812;0.669;-0.179;-0.665;-0.732;-0.313;-0.224;-0.906;-1.785;-2.437;-2.541;-1.809;-0.567;-1.045;-2.765;-4.961;-7.681;-10.525;-13.255;-15.609;-17.615;-19.548;-21.295;-22.754;-23.845;-24.517;-24.888;-25.55;-26.815;-27.839;-28.189;-28.043;-27.42;-26.556;-26.111;-25.037;-21.571;-20.675" calcMode="linear" type="rotate" />
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#d2ddd1" />
+        <g transform="translate(0 36)">
+          <g id="near-knee" transform="rotate(7)">
+            <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="7;11.913;13.368;13.417;12.964;12.92;14.136;15.732;17.334;19.073;20.556;21.504;22.022;22.179;22.022;21.585;20.894;19.968;18.82;17.46;15.891;14.107;12.09;9.786;7.042;4.963;8.018;12.502;16.744;20.401;23.317;25.351;26.332;27.808;30.597;33.556;35.911;37.185;37.027;36.102;38.198;42.481;47.489;52.611;56.975;60.092;61.47;61.398;60.763;59.516;57.644;55.178;52.207;48.876;45.18;42.036;38.246;33.375;28.114;22.835;18.329;16.247;14.103;7.564;7" calcMode="linear" type="rotate" />
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#d2ddd1" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(1.675)">
+                <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="1.675;-0.696;0.122;2.319;4.661;5.915;4.948;3.198;1.448;-0.369;-2.061;-3.493;-4.715;-5.76;-6.649;-7.398;-8.019;-8.519;-8.906;-9.183;-9.352;-9.41;-9.348;-9.14;-8.711;-8.616;-11.004;-13.914;-16.479;-18.491;-19.831;-20.386;-20.019;-18.394;-15.454;-11.558;-7.284;-3.4;-0.772;-0.135;-1.352;-3.75;-6.529;-9.272;-12.189;-14.88;-16.933;-18.427;-19.79;-20.903;-21.672;-22.027;-21.923;-21.204;-19.13;-16.998;-14.633;-11.83;-8.901;-5.995;-3.471;-2.136;-1.065;2.007;1.675" calcMode="linear" type="rotate" />
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#a9bda9" />
+              </g>
+            </g>
+            <circle r="3.7" fill="#ffbd59" stroke="#13211e" stroke-width="1.25" />
+          </g>
+        </g>
+      </g>
+      <path d="M-6 -2 Q-7 -11 -5 -25 Q-5 -39 1 -42 Q5 -44 9 -40 Q13 -34 10 -26 Q7 -18 8 -11 L8 -1 Q1 2 -6 -2Z" fill="#aec6b1" />
+      <path d="M0 -42 L1 -47 Q-2 -51 -.8 -56 Q1 -62 7 -61 Q13 -60 13.4 -55 L13.3 -53 L15 -50.6 L13.2 -49.8 Q13.5 -45.6 10 -45.8 L7.4 -46 L7.2 -41 Q4 -39.6 0 -42Z" fill="#e0e7d6" />
+      <g transform="translate(2 -37)">
+        <g transform="rotate(19.646)">
+          <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="19.646;19.918;19.999;19.888;19.584;19.093;18.417;17.564;16.542;15.36;14.031;12.566;10.98;9.289;7.508;5.655;3.748;1.804;-0.157;-2.117;-4.056;-5.956;-7.799;-9.566;-11.242;-12.809;-14.253;-15.559;-16.716;-17.712;-18.537;-19.184;-19.646;-19.918;-19.999;-19.888;-19.584;-19.093;-18.417;-17.564;-16.542;-15.36;-14.031;-12.566;-10.98;-9.289;-7.508;-5.655;-3.748;-1.804;0.157;2.117;4.056;5.956;7.799;9.566;11.242;12.809;14.253;15.559;16.716;17.712;18.537;19.184;19.646" calcMode="linear" type="rotate" />
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#e0e7d6" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-14.089)">
+              <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="-14.089;-14.02;-14;-14.028;-14.104;-14.227;-14.396;-14.609;-14.865;-15.16;-15.492;-15.858;-16.255;-16.678;-17.123;-17.586;-18.063;-18.549;-19.039;-19.529;-20.014;-20.489;-20.95;-21.392;-21.81;-22.202;-22.563;-22.89;-23.179;-23.428;-23.634;-23.796;-23.911;-23.98;-24;-23.972;-23.896;-23.773;-23.604;-23.391;-23.135;-22.84;-22.508;-22.142;-21.745;-21.322;-20.877;-20.414;-19.937;-19.451;-18.961;-18.471;-17.986;-17.511;-17.05;-16.608;-16.19;-15.798;-15.437;-15.11;-14.821;-14.572;-14.366;-14.204;-14.089" calcMode="linear" type="rotate" />
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#e0e7d6" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text x="321" y="206" font-size="20" font-weight="640" text-anchor="end" fill="var(--muted)">0°</text>
+  <path d="M332 200H978" fill="none" stroke="var(--line)" stroke-width="1.6" />
+  <text x="321" y="152.857" font-size="20" font-weight="640" text-anchor="end" fill="var(--muted)">30°</text>
+  <path d="M332 146.857H978" fill="none" stroke="var(--line)" stroke-width="1.6" />
+  <text x="321" y="99.714" font-size="20" font-weight="640" text-anchor="end" fill="var(--muted)">60°</text>
+  <path d="M332 93.714H978" fill="none" stroke="var(--line)" stroke-width="1.6" />
+  <path d="M332 76V200" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
+  <text x="332" y="227" font-size="18" font-weight="560" text-anchor="middle" fill="var(--muted)">0 s</text>
+  <path d="M493.5 76V200" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
+  <path d="M655 76V200" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
+  <text x="655" y="227" font-size="18" font-weight="560" text-anchor="middle" fill="var(--muted)">0.5 s</text>
+  <path d="M816.5 76V200" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
+  <path d="M978 76V200" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
+  <text x="978" y="227" font-size="18" font-weight="560" text-anchor="middle" fill="var(--muted)">1 s</text>
+  <path d="M332 187.6 L342.094 178.896 L352.188 176.319 L362.281 176.232 L372.375 177.036 L382.469 177.113 L392.562 174.959 L402.656 172.132 L412.75 169.295 L422.844 166.214 L432.938 163.586 L443.031 161.908 L453.125 160.99 L463.219 160.712 L473.312 160.99 L483.406 161.763 L493.5 162.987 L503.594 164.628 L513.688 166.661 L523.781 169.07 L533.875 171.85 L543.969 175.01 L554.062 178.584 L564.156 182.665 L574.25 187.525 L584.344 191.208 L594.438 185.797 L604.531 177.853 L614.625 170.339 L624.719 163.861 L634.812 158.696 L644.906 155.092 L655 153.354 L665.094 150.74 L675.188 145.799 L685.281 140.559 L695.375 136.386 L705.469 134.13 L715.562 134.41 L725.656 136.049 L735.75 132.334 L745.844 124.748 L755.938 115.876 L766.031 106.804 L776.125 99.072 L786.219 93.551 L796.312 91.111 L806.406 91.238 L816.5 92.363 L826.594 94.571 L836.688 97.888 L846.781 102.256 L856.875 107.519 L866.969 113.419 L877.062 119.966 L887.156 125.536 L897.25 132.25 L907.344 140.878 L917.438 150.197 L927.531 159.55 L937.625 167.531 L947.719 171.219 L957.812 175.018 L967.906 186.601 L978 187.6" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linejoin="round" />
+  <circle cx="332" cy="187.6" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
+  <circle cx="493.5" cy="162.987" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
+  <circle cx="655" cy="153.354" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
+  <circle cx="816.5" cy="92.363" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
+  <g id="playhead" transform="translate(332 0)">
+    <animateTransform attributeName="transform" dur="4s" repeatCount="indefinite" values="332 0;342.094 0;352.188 0;362.281 0;372.375 0;382.469 0;392.562 0;402.656 0;412.75 0;422.844 0;432.938 0;443.031 0;453.125 0;463.219 0;473.312 0;483.406 0;493.5 0;503.594 0;513.688 0;523.781 0;533.875 0;543.969 0;554.062 0;564.156 0;574.25 0;584.344 0;594.438 0;604.531 0;614.625 0;624.719 0;634.812 0;644.906 0;655 0;665.094 0;675.188 0;685.281 0;695.375 0;705.469 0;715.562 0;725.656 0;735.75 0;745.844 0;755.938 0;766.031 0;776.125 0;786.219 0;796.312 0;806.406 0;816.5 0;826.594 0;836.688 0;846.781 0;856.875 0;866.969 0;877.062 0;887.156 0;897.25 0;907.344 0;917.438 0;927.531 0;937.625 0;947.719 0;957.812 0;967.906 0;978 0" calcMode="linear" type="translate" />
+    <path d="M0 76V200" stroke="var(--gold)" stroke-width="2" />
+    <circle r="6.5" fill="var(--gold)" stroke="var(--paper)" stroke-width="2" cy="187.6">
+      <animate attributeName="cy" dur="4s" repeatCount="indefinite" values="187.6;178.896;176.319;176.232;177.036;177.113;174.959;172.132;169.295;166.214;163.586;161.908;160.99;160.712;160.99;161.763;162.987;164.628;166.661;169.07;171.85;175.01;178.584;182.665;187.525;191.208;185.797;177.853;170.339;163.861;158.696;155.092;153.354;150.74;145.799;140.559;136.386;134.13;134.41;136.049;132.334;124.748;115.876;106.804;99.072;93.551;91.111;91.238;92.363;94.571;97.888;102.256;107.519;113.419;119.966;125.536;132.25;140.878;150.197;159.55;167.531;171.219;175.018;186.601;187.6" calcMode="linear" />
+    </circle>
+  </g>
+  <rect x="307" y="246" width="168" height="69" rx="7" fill="var(--card)" stroke="var(--line)" />
+  <rect x="308" y="247" width="166" height="67" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-0" opacity="1">
+    <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="1;0;0;0;1" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" />
+  </rect>
+  <rect x="315" y="251" width="48" height="59" rx="5" fill="#101d18" />
+  <g transform="translate(339 244) scale(.395)">
+    <g transform="translate(0 87.327)">
+      <g transform="rotate(-0.313)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#70887b" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(26.332)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#70887b" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-20.019)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#647b6f" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(2 -37)">
+        <g transform="rotate(-19.646)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#84998c" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-23.911)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#84998c" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-20.675)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#d2ddd1" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(7)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#d2ddd1" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(1.675)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#a9bda9" />
+              </g>
+            </g>
+            <circle r="2.6" fill="#214e39" stroke="#98e9a7" stroke-width="1.25" />
+          </g>
+        </g>
+      </g>
+      <path d="M-6 -2 Q-7 -11 -5 -25 Q-5 -39 1 -42 Q5 -44 9 -40 Q13 -34 10 -26 Q7 -18 8 -11 L8 -1 Q1 2 -6 -2Z" fill="#aec6b1" />
+      <path d="M0 -42 L1 -47 Q-2 -51 -.8 -56 Q1 -62 7 -61 Q13 -60 13.4 -55 L13.3 -53 L15 -50.6 L13.2 -49.8 Q13.5 -45.6 10 -45.8 L7.4 -46 L7.2 -41 Q4 -39.6 0 -42Z" fill="#e0e7d6" />
+      <g transform="translate(2 -37)">
+        <g transform="rotate(19.646)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#e0e7d6" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-14.089)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#e0e7d6" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text x="411" y="273" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.00 s</text>
+  <text x="411" y="300" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">7.00°</text>
+  <rect x="482" y="246" width="168" height="69" rx="7" fill="var(--card)" stroke="var(--line)" />
+  <rect x="483" y="247" width="166" height="67" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-1" opacity="0">
+    <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;0;0;0" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" />
+  </rect>
+  <rect x="490" y="251" width="48" height="59" rx="5" fill="#101d18" />
+  <g transform="translate(514 244) scale(.395)">
+    <g transform="translate(0 85.857)">
+      <g transform="rotate(-19.548)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#70887b" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(60.763)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#70887b" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-19.79)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#647b6f" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(2 -37)">
+        <g transform="rotate(-3.748)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#84998c" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-19.937)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#84998c" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-12.875)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#d2ddd1" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(20.894)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#d2ddd1" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-8.019)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#a9bda9" />
+              </g>
+            </g>
+            <circle r="2.6" fill="#214e39" stroke="#98e9a7" stroke-width="1.25" />
+          </g>
+        </g>
+      </g>
+      <path d="M-6 -2 Q-7 -11 -5 -25 Q-5 -39 1 -42 Q5 -44 9 -40 Q13 -34 10 -26 Q7 -18 8 -11 L8 -1 Q1 2 -6 -2Z" fill="#aec6b1" />
+      <path d="M0 -42 L1 -47 Q-2 -51 -.8 -56 Q1 -62 7 -61 Q13 -60 13.4 -55 L13.3 -53 L15 -50.6 L13.2 -49.8 Q13.5 -45.6 10 -45.8 L7.4 -46 L7.2 -41 Q4 -39.6 0 -42Z" fill="#e0e7d6" />
+      <g transform="translate(2 -37)">
+        <g transform="rotate(3.748)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#e0e7d6" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-18.063)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#e0e7d6" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text x="586" y="273" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.25 s</text>
+  <text x="586" y="300" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">20.89°</text>
+  <rect x="657" y="246" width="168" height="69" rx="7" fill="var(--card)" stroke="var(--line)" />
+  <rect x="658" y="247" width="166" height="67" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-2" opacity="0">
+    <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;0;0" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" />
+  </rect>
+  <rect x="665" y="251" width="48" height="59" rx="5" fill="#101d18" />
+  <g transform="translate(689 244) scale(.395)">
+    <g transform="translate(0 87.327)">
+      <g transform="rotate(-20.675)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#70887b" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(7)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#70887b" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(1.675)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#647b6f" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(2 -37)">
+        <g transform="rotate(19.646)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#84998c" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-14.089)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#84998c" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-0.313)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#d2ddd1" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(26.332)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#d2ddd1" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-20.019)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#a9bda9" />
+              </g>
+            </g>
+            <circle r="2.6" fill="#214e39" stroke="#98e9a7" stroke-width="1.25" />
+          </g>
+        </g>
+      </g>
+      <path d="M-6 -2 Q-7 -11 -5 -25 Q-5 -39 1 -42 Q5 -44 9 -40 Q13 -34 10 -26 Q7 -18 8 -11 L8 -1 Q1 2 -6 -2Z" fill="#aec6b1" />
+      <path d="M0 -42 L1 -47 Q-2 -51 -.8 -56 Q1 -62 7 -61 Q13 -60 13.4 -55 L13.3 -53 L15 -50.6 L13.2 -49.8 Q13.5 -45.6 10 -45.8 L7.4 -46 L7.2 -41 Q4 -39.6 0 -42Z" fill="#e0e7d6" />
+      <g transform="translate(2 -37)">
+        <g transform="rotate(-19.646)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#e0e7d6" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-23.911)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#e0e7d6" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text x="761" y="273" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.50 s</text>
+  <text x="761" y="300" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">26.33°</text>
+  <rect x="832" y="246" width="168" height="69" rx="7" fill="var(--card)" stroke="var(--line)" />
+  <rect x="833" y="247" width="166" height="67" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-3" opacity="0">
+    <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;0;1;0" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" />
+  </rect>
+  <rect x="840" y="251" width="48" height="59" rx="5" fill="#101d18" />
+  <g transform="translate(864 244) scale(.395)">
+    <g transform="translate(0 85.857)">
+      <g transform="rotate(-12.875)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#70887b" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(20.894)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#70887b" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-8.019)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#647b6f" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(2 -37)">
+        <g transform="rotate(3.748)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#84998c" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-18.063)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#84998c" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-19.548)">
+        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#d2ddd1" />
+        <g transform="translate(0 36)">
+          <g transform="rotate(60.763)">
+            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#d2ddd1" />
+            <g transform="translate(0 36)">
+              <g transform="rotate(-19.79)">
+                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#a9bda9" />
+              </g>
+            </g>
+            <circle r="2.6" fill="#214e39" stroke="#98e9a7" stroke-width="1.25" />
+          </g>
+        </g>
+      </g>
+      <path d="M-6 -2 Q-7 -11 -5 -25 Q-5 -39 1 -42 Q5 -44 9 -40 Q13 -34 10 -26 Q7 -18 8 -11 L8 -1 Q1 2 -6 -2Z" fill="#aec6b1" />
+      <path d="M0 -42 L1 -47 Q-2 -51 -.8 -56 Q1 -62 7 -61 Q13 -60 13.4 -55 L13.3 -53 L15 -50.6 L13.2 -49.8 Q13.5 -45.6 10 -45.8 L7.4 -46 L7.2 -41 Q4 -39.6 0 -42Z" fill="#e0e7d6" />
+      <g transform="translate(2 -37)">
+        <g transform="rotate(-3.748)">
+          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#e0e7d6" />
+          <g transform="translate(0 20)">
+            <g transform="rotate(-19.937)">
+              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#e0e7d6" />
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <text x="936" y="273" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.75 s</text>
+  <text x="936" y="300" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">60.76°</text>
+</g>
+</g>
+</svg>

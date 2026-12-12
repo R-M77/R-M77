@@ -29,10 +29,16 @@ The `link-*.svg` files are small local contact/navigation labels made for this p
 
 The `tech-*.svg` icons are from [Devicon](https://github.com/devicons/devicon), used under its MIT license. See `DEVICON-LICENSE.txt`. Source paths are `icons/<name>/<name>-original.svg`, except Python, which uses `icons/python/python-plain.svg`. Brand names and logos belong to their respective owners.
 
+The [skills strip](skills.svg) pairs five local Devicon marks with examples of their use. The compact version stacks the logos over their labels. Both link to the technical skills section of the résumé.
+
 ## Project diagrams
 
 The profile and project demo page share SVGs in `docs/figures/`.
-Each diagram has desktop and compact layouts.
+Each diagram has desktop and compact layouts. Files ending in `-motion.svg` add animation. The profile and viewer select stills when reduced motion is enabled. The viewer also lets readers switch manually.
+
+In the tensor comparison, amber pulses mark the separate write and read. The green path highlights fusion. The animation illustrates data flow. Timing has no relation to measured hardware performance.
+
+In the gait demo, the near knee, chart cursor and selected frame follow one synthetic second over four seconds of playback. The graph and joint transforms sample the same 64 intervals. The still shows the fourth frame at 0.75 seconds. The poses and drawing routines come from [gait-capture-demo](https://github.com/R-M77/gait-capture-demo/tree/ea5c6bf5fd6c70b6c73ec5ebce3fe66ed96d8c96) under [its MIT license](GAIT-LICENSE.txt).
 
 | Figure | Source |
 | --- | --- |

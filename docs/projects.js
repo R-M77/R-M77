@@ -5,14 +5,14 @@ const items = {
   lens: {},
   gait: {
     title: "Matching frames to sensor readings",
-    intro: "At Toronto Rehab, I synchronized cameras and sensor readings for gait analysis. The four synthetic frames below pair camera timestamps with knee angles from the Python demo.",
+    intro: "Watch the orange marker follow the knee. The plot shows the same movement over one synthetic second, slowed to four seconds for playback. Each highlighted sample marks the latest camera frame.",
     diagram: "gait-capture-system",
-    alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research. Four synthetic frames show knee flexion at quarter-second intervals.",
+    alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research. A synthetic walker and knee angle plot share a clock. The fourth sample at 0.75 seconds shows 60.76 degrees.",
     repo: "gait-capture-demo#use-the-timing-example", action: "Try matching a frame in Python"
   },
   fusion: {
     title: "Where did the 64 bytes go?",
-    intro: "Eight float32 values take up 32 bytes. Combining bias addition and ReLU avoids writing them out and reading them back. The result is a count of logical transfers in this graph.",
+    intro: "The amber path writes and reads eight float32 values. The green path skips both transfers. The bars count modeled bytes across the graph. Animation timing is illustrative.",
     diagram: "tensor-memory-traffic",
     alt: "Modeled traffic falls from 248 to 184 bytes with 64 scalar operations in both plans.",
     repo: "mlir-cost-model-lab#run-a-reproducible-example", action: "Reproduce the byte counts"
@@ -102,17 +102,17 @@ function displayProject() {
   if (!item.image) picture.append(small);
   picture.append(img);
   stage.append(picture);
-  if (item.diagram) {
-    picture.className = "diagram";
-    small.srcset = "./figures/" + item.diagram + "-compact.svg";
-    img.src = "./figures/" + item.diagram + ".svg";
-    return;
-  }
+  if (item.diagram) picture.className = "diagram";
   const button = document.createElement("button");
   extras.prepend(button);
   let playing = !reduced;
   function animate() {
-    if (item.image) {
+    if (item.diagram) {
+      const prefix = "./figures/" + item.diagram;
+      const suffix = playing ? "-motion.svg" : ".svg";
+      small.srcset = prefix + "-compact" + suffix;
+      img.src = prefix + suffix;
+    } else if (item.image) {
       img.src = assets + item.image + (playing ? ".gif" : "-still.png");
     } else {
       const prefix = assets + "figures/" + item.figure;
@@ -120,7 +120,7 @@ function displayProject() {
       small.srcset = prefix + "-compact" + suffix;
       img.src = prefix + suffix;
     }
-    button.textContent = playing ? "Stop animation" : "Play animation";
+    button.textContent = playing ? "Show still" : "Play animation";
   }
   button.onclick = () => { playing = !playing; animate(); };
   animate();
