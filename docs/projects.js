@@ -5,14 +5,14 @@ const items = {
   lens: {},
   gait: {
     title: "Matching frames to sensor readings",
-    intro: "Watch the orange marker follow the knee. The plot shows the same movement over one synthetic second, slowed to four seconds for playback. Each highlighted sample marks the latest camera frame.",
+    intro: "The orange arc shows how far the knee bends. Follow the same angle on the blue curve. The underline marks the latest of four camera frames during one synthetic stride.",
     diagram: "gait-capture-system",
     alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research. A synthetic walker and knee angle plot share a clock. The fourth sample at 0.75 seconds shows 60.76 degrees.",
     repo: "gait-capture-demo#use-the-timing-example", action: "Try matching a frame in Python"
   },
   fusion: {
     title: "Where did the 64 bytes go?",
-    intro: "The amber path writes and reads eight float32 values. The green path skips both transfers. The bars count modeled bytes across the graph. Animation timing is illustrative.",
+    intro: "The amber path writes and reads eight float32 values. The violet path skips both transfers. The bars count modeled bytes across the graph. Animation timing is illustrative.",
     diagram: "tensor-memory-traffic",
     alt: "Modeled traffic falls from 248 to 184 bytes with 64 scalar operations in both plans.",
     repo: "mlir-cost-model-lab#run-a-reproducible-example", action: "Reproduce the byte counts"

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="205" viewBox="0 0 360 205" role="img" aria-labelledby="title desc">
 <title id="title">JetsonCast on a Jetson Orin Nano</title><desc id="desc">The public project banner shows the phone and TV. The phone sends cast commands to the Jetson, which sends video and audio to the TV.</desc>
 <style>
-:root{--paper:#ffffff;--surface:#f6f8fa;--ink:#20262b;--muted:#52606b;--accent:#17672e;--signal:#258b38;--wash:#e6f3e7;--rule:#b7c5bb;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--surface:#151a1e;--ink:#e6edf3;--muted:#a9b5bc;--accent:#92e798;--signal:#3cfe45;--wash:#193021;--rule:#48574d}}
+:root{--paper:#ffffff;--surface:#f6f8fa;--ink:#15233a;--muted:#4e5d75;--accent:#993713;--signal:#ce4b17;--wash:#fff0e5;--rule:#ccd5e2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--surface:#161f31;--ink:#e6edf3;--muted:#bbc9dd;--accent:#ffb289;--signal:#ff8c4b;--wash:#3e251c;--rule:#3c4961}}
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
 .pulse,.focus{opacity:0}
 @media all{

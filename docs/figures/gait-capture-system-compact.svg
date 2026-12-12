@@ -1,156 +1,449 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="948" viewBox="0 0 540 948" role="img" aria-labelledby="title desc">
-<title id="title">Gait capture system</title>
-<desc id="desc">A schematic of the fall-detection research workflow. Networked cameras and RFID sensors supply recordings and sensor data. A hardware trigger provides a timing reference. Synchronized video, images, and sensor data are organized for OpenCV gait analysis and fall-detection research. The synthetic demo pairs four timestamps with knee flexion angles of 7, 20.89, 26.33 and 60.76 degrees.</desc>
-<style>
-:root{color-scheme:light dark;--ink:#19251e;--muted:#44594d;--line:#b7cabe;--card:#ffffff;--paper:#f6f9f6;--read:#15597b;--green:#146431;--wash:#def3e2;--gold:#794508;--cell:#fff1d3;--bluebar:#d2eaf8;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
-@media(prefers-color-scheme:dark){:root{--ink:#edf5ef;--muted:#b9cbbf;--line:#425b4e;--card:#17211e;--paper:#0d1117;--read:#a6dcff;--green:#91ed9a;--wash:#173925;--gold:#ffce79;--cell:#372b16;--bluebar:#15364c;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="850" viewBox="0 0 540 850" role="img" aria-labelledby="title desc">
+  <title id="title">Gait capture for fall-detection research</title>
+  <desc id="desc">A schematic of the fall-detection research workflow. Networked cameras and RFID sensors supply recordings and sensor data. A hardware trigger provides a timing reference. Synchronized video, images, and sensor data are organized for OpenCV gait analysis and fall-detection research. The synthetic demo pairs four timestamps with knee flexion angles of 7, 20.89, 26.33 and 60.76 degrees.</desc>
+  <style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#101e39;--muted:#475773;--rule:#cbd6e6;--trace:#174fd3;--hot:#e26811;--far:#8597b6;--tint:#eaf1ff}
+@media(prefers-color-scheme:dark){:root{--paper:#101725;--ink:#f1f6ff;--muted:#b5c5df;--rule:#39465d;--trace:#86b1ff;--hot:#ffab5f;--far:#748ba9;--tint:#192e4b}}
+text{font-family:system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
 </style>
-<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
-<rect x="1" y="1" width="538" height="946" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
-<text x="24" y="50" fill="var(--ink)" font-size="34" font-weight="780" text-anchor="start">Gait capture system</text>
-<text x="24" y="84" fill="var(--muted)" font-size="22" font-weight="540" text-anchor="start">Fall-detection research</text>
-<rect x="22" y="108" width="496" height="126" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
-<text x="138" y="142" fill="var(--ink)" font-size="25" font-weight="740" text-anchor="start">Capture network</text>
-<rect x="22" y="260" width="496" height="126" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
-<text x="138" y="294" fill="var(--ink)" font-size="25" font-weight="740" text-anchor="start">Record &amp; align</text>
-<rect x="22" y="412" width="496" height="126" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
-<text x="138" y="446" fill="var(--ink)" font-size="25" font-weight="740" text-anchor="start">OpenCV analysis</text>
-<rect x="47" y="125" width="24" height="17" rx="3" fill="var(--card)" stroke="var(--read)" stroke-width="2"/>
-<path d="M 71 130 l 9 -4 v 15 l -9 -4" fill="none" stroke="var(--read)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="92" y="125" width="24" height="17" rx="3" fill="var(--card)" stroke="var(--read)" stroke-width="2"/>
-<path d="M 116 130 l 9 -4 v 15 l -9 -4" fill="none" stroke="var(--read)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 59 143 V 153 H 104 V 143 M 81.5 153 v 8" fill="none" stroke="var(--read)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="81.5" cy="161" r="3.2" fill="var(--read)" stroke="none" stroke-width="1"/>
-<rect x="63" y="171" width="30" height="27" rx="5" fill="var(--card)" stroke="var(--read)" stroke-width="2"/>
-<circle cx="78" cy="184.5" r="2.5" fill="var(--read)" stroke="none" stroke-width="1"/>
-<path d="M 72 179 q -5 5.5 0 11 M 84 179 q 5 5.5 0 11 M 68 176 q -7 8.5 0 17 M 88 176 q 7 8.5 0 17" fill="none" stroke="var(--read)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 46 224 h 15 v -18 h 12 v 18 h 18 v -18 h 12 v 18 h 18" fill="none" stroke="var(--read)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="176" fill="var(--ink)" font-size="19" font-weight="590" text-anchor="start">Networked cameras and RFID sensors</text>
-<text x="138" y="208" fill="var(--read)" font-size="20" font-weight="650" text-anchor="start">Shared hardware trigger</text>
-<path d="M 270 238 V 255 M 265 250 L 270 255 L 275 250" fill="none" stroke="var(--read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 42 316 H 114" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 42 340 H 114" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="50" y="304" width="15" height="21" rx="3" fill="var(--bluebar)" stroke="var(--read)" stroke-width="1.7"/>
-<rect x="68.0" y="304" width="15" height="21" rx="3" fill="var(--bluebar)" stroke="var(--read)" stroke-width="1.7"/>
-<rect x="91" y="304" width="15" height="21" rx="3" fill="var(--bluebar)" stroke="var(--read)" stroke-width="1.7"/>
-<circle cx="54" cy="340" r="4.3" fill="var(--green)" stroke="none" stroke-width="1"/>
-<circle cx="76.0" cy="340" r="4.3" fill="var(--green)" stroke="none" stroke-width="1"/>
-<circle cx="97" cy="340" r="4.3" fill="var(--green)" stroke="none" stroke-width="1"/>
-<path d="M 76.0 298 V 351" fill="none" stroke="var(--read)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
-<text x="138" y="326" fill="var(--ink)" font-size="20" font-weight="590" text-anchor="start">Align images, video and sensor data</text>
-<text x="138" y="360" fill="var(--ink)" font-size="20" font-weight="590" text-anchor="start">Organize recordings</text>
-<path d="M 270 390 V 407 M 265 402 L 270 407 L 275 402" fill="none" stroke="var(--read)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 77.0 472.0 L 82.0 493.8 L 78.9 515.9 L 85.1 515.9" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 78.2 449.1 L 77.4 461.5 L 80.3 472.9" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 77.0 472.0 L 84.5 493.1 L 69.8 509.9 L 75.5 512.1" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 77.0 472.0 L 78.2 449.1" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="80.1" cy="438.6" r="5.46" fill="var(--ink)" stroke="none" stroke-width="1"/>
-<circle cx="84.5" cy="493.1" r="4" fill="var(--gold)" stroke="var(--card)" stroke-width="1.2"/>
-<path d="M 78.2 449.1 L 79.1 461.5 L 83.8 472.3" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="478" fill="var(--ink)" font-size="20" font-weight="590" text-anchor="start">Measure gait from video</text>
-<text x="138" y="512" fill="var(--green)" font-size="20" font-weight="690" text-anchor="start">Fall-detection research</text>
-<g transform="translate(0 550)">
-  <path d="M22 0 H518" fill="none" stroke="var(--line)" stroke-width="1.6" />
-  <text x="22" y="36" font-size="25" font-weight="640" text-anchor="start" fill="var(--ink)">Synthetic stride · knee flexion</text>
-  <rect x="22" y="58" width="144" height="184" rx="9" fill="#101d18" />
-  <path d="M41 68H31v10" fill="none" stroke="#72957e" stroke-width="2" />
-  <path d="M41 232H31v-10" fill="none" stroke="#72957e" stroke-width="2" />
-  <path d="M147 68H157v10" fill="none" stroke="#72957e" stroke-width="2" />
-  <path d="M147 232H157v-10" fill="none" stroke="#72957e" stroke-width="2" />
-  <path d="M34 222h120" stroke="#72957e" stroke-width="1.5" />
-  <g transform="translate(94.0 46) scale(1.1)">
-    <g transform="translate(0 85.857)">
-      <g transform="rotate(-12.875)">
-        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#70887b" />
-        <g transform="translate(0 36)">
-          <g transform="rotate(20.894)">
-            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#70887b" />
-            <g transform="translate(0 36)">
-              <g transform="rotate(-8.019)">
-                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#647b6f" />
+  <rect x="1" y="1" width="538" height="848" rx="14" fill="var(--paper)" stroke="var(--rule)" stroke-width="2" />
+  <g transform="translate(22 44) scale(1.07)">
+    <rect x="0" y="4" width="24" height="16" rx="3" fill="var(--tint)" stroke="var(--ink)" stroke-width="2" />
+    <path d="M12 20 l-9 18 m9 -18 v19 m0 -19 l9 18" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <rect x="51" y="4" width="24" height="16" rx="3" fill="var(--tint)" stroke="var(--ink)" stroke-width="2" />
+    <path d="M63 20 l-9 18 m9 -18 v19 m0 -19 l9 18" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M24 10 L30 7 V17 L24 14 M51 10 L45 7 V17 L51 14" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M32 24 Q37 19 43 24 M29 20 Q37 13 46 20" stroke="var(--trace)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <rect x="30" y="29" width="15" height="10" rx="2" fill="var(--trace)" />
+  </g>
+  <text x="130" y="48" font-size="26" fill="var(--ink)" font-weight="730" text-anchor="start">Capture</text>
+  <text x="130" y="76" font-size="22" fill="var(--muted)" font-weight="550" text-anchor="start">Networked cameras + RFID</text>
+  <text x="130" y="102" font-size="22" fill="var(--muted)" font-weight="550" text-anchor="start">Shared hardware trigger</text>
+  <path d="M62 100v22 m-6 -6 l6 6 6 -6" stroke="var(--trace)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <g transform="translate(22 138) scale(1.07)">
+    <rect x="20" y="1" width="45" height="30" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" />
+    <rect x="14" y="6" width="45" height="30" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" />
+    <rect x="8" y="11" width="45" height="30" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" />
+    <path d="M15 28 H22 V20 H30 V33 H37 V24 H46" stroke="var(--trace)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="56" cy="32" r="11" fill="var(--paper)" stroke="var(--trace)" stroke-width="2" />
+    <path d="M56 25 V32 L61 35" stroke="var(--trace)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+  <text x="130" y="142" font-size="26" fill="var(--ink)" font-weight="730" text-anchor="start">Synchronize</text>
+  <text x="130" y="170" font-size="22" fill="var(--muted)" font-weight="550" text-anchor="start">Match video and stills</text>
+  <text x="130" y="196" font-size="22" fill="var(--muted)" font-weight="550" text-anchor="start">to sensor timestamps</text>
+  <path d="M62 194v22 m-6 -6 l6 6 6 -6" stroke="var(--trace)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <g transform="translate(22 232) scale(1.07)">
+    <path d="M10 12V3H21 M52 3H63V12 M10 32V41H21 M52 41H63V32" stroke="var(--trace)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M34 12 L38 24 L28 39 M38 24 L49 30 L53 39 M25 22 L34 12 L44 18 L49 15" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="35" cy="5" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
+    <circle cx="34" cy="12" r="2.6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
+    <circle cx="38" cy="24" r="2.6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
+    <circle cx="49" cy="30" r="2.6" fill="var(--hot)" stroke="var(--ink)" stroke-width="1.6" />
+    <circle cx="28" cy="39" r="2.6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
+    <circle cx="53" cy="39" r="2.6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" />
+  </g>
+  <text x="130" y="236" font-size="26" fill="var(--ink)" font-weight="730" text-anchor="start">Analyze</text>
+  <text x="130" y="264" font-size="22" fill="var(--muted)" font-weight="550" text-anchor="start">Measure gait with OpenCV</text>
+  <text x="130" y="290" font-size="22" fill="var(--muted)" font-weight="550" text-anchor="start">Study fall detection</text>
+  <path d="M24 319H516" stroke="var(--rule)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="24" y="362" font-size="30" fill="var(--ink)" font-weight="750" text-anchor="start">Knee flexion</text>
+  <text x="516" y="360" font-size="20" fill="var(--muted)" font-weight="540" text-anchor="end">Synthetic stride  ·  1 s</text>
+  <rect x="21" y="385" width="191" height="238" rx="10" fill="#0a1b39" />
+  <path d="M31 603h171" stroke="#92afd2" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <defs>
+    <clipPath id="belt">
+      <rect x="31" y="603" width="171" height="13" rx="0" fill="white" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#belt)">
+    <g id="ground" transform="translate(-86.64 0)">
+      <path d="M21 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M49.88 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M78.76 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M107.64 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M136.52 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M165.4 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M194.28 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M223.16 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M252.04 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M280.92 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M309.8 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M338.68 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M367.56 604v7" stroke="#8ba9cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </g>
+  </g>
+  <g transform="translate(113.5 359.8) scale(1.52)">
+    <g id="pelvis" transform="translate(0 85.857)">
+      <g id="far-thigh" transform="rotate(-12.875)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="#496c9e" />
+        <g transform="translate(0 36) scale(1)">
+          <g id="far-knee" transform="rotate(20.894)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="#496c9e" />
+            <g transform="translate(0 36) scale(1)">
+              <g id="far-ankle" transform="rotate(-8.019)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="#496c9e" />
               </g>
             </g>
           </g>
         </g>
       </g>
-      <g transform="translate(2 -37)">
-        <g transform="rotate(3.748)">
-          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#84998c" />
-          <g transform="translate(0 20)">
-            <g transform="rotate(-18.063)">
-              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#84998c" />
+      <g transform="rotate(0.346)">
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(9.422)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="#496c9e" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-19.739)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="#496c9e" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(0.346)">
+        <path d="M-7 1 Q-5 -10 -6 -21 C-8 -40 -1 -45 6 -42 Q13 -38 10 -26 Q6 -15 8 0 Q0 6 -7 1Z" fill="#4083bf" />
+        <g transform="translate(3 -41) scale(1)">
+          <g transform="rotate(-0.277)">
+            <path d="M-4 0 L-3 -5 Q-8 -11 -4 -17 Q-1 -22 6 -20 Q11 -19 10 -12 L12 -9 L10 -8 Q10 -4 8 -4 L5 -4 L4 1Z" fill="#e1eeff" />
+          </g>
+        </g>
+        <path d="M0 0 L2 -37" stroke="#f0faff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(0.578)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="#8ec1ea" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-21.861)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="#8ec1ea" />
+                <path d="M0 0V15" stroke="#f0faff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="0" cy="0" r="1.65" fill="#f0faff" />
+                <circle cx="0" cy="15" r="1.3" fill="#f0faff" />
+              </g>
+            </g>
+            <path d="M0 0V20" stroke="#f0faff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <circle cx="0" cy="0" r="2.3" fill="#f0faff" />
+          </g>
+        </g>
+      </g>
+      <g id="near-thigh" transform="rotate(-19.548)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="#67cafa" />
+        <g transform="translate(0 36) scale(1)">
+          <g id="near-knee" transform="rotate(60.763)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="#67cafa" />
+            <g transform="translate(0 36) scale(1)">
+              <g id="near-ankle" transform="rotate(-19.79)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="#67cafa" />
+                <path d="M-2.8 3 H8.8" stroke="#f0faff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="0" cy="0" r="1.7" fill="#f0faff" />
+              </g>
+            </g>
+            <path d="M0 0V36" stroke="#f0faff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <path d="M0 5 V22" stroke="#c0e1ff" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="1.6 1.6" />
+          <path d="M0 16 A16 16 0 0 1 -13.962 7.815" stroke="#ffb564" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle cx="0" cy="0" r="3.2" fill="#ff8e2e" stroke="#fff5df" stroke-width="0.85" />
+        </g>
+        <path d="M0 0V36" stroke="#f0faff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+      <circle cx="0" cy="0" r="2.5" fill="#f0faff" />
+    </g>
+  </g>
+  <text x="259" y="588" font-size="19" fill="var(--muted)" font-weight="520" text-anchor="end">0°</text>
+  <path d="M269 581H506" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="259" y="510" font-size="19" fill="var(--muted)" font-weight="520" text-anchor="end">30°</text>
+  <path d="M269 503H506" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="259" y="432" font-size="19" fill="var(--muted)" font-weight="520" text-anchor="end">60°</text>
+  <path d="M269 425H506" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M269 399V581" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5" />
+  <text x="269" y="611" font-size="19" fill="var(--muted)" font-weight="550" text-anchor="middle">0 s</text>
+  <path d="M328.25 399V581" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5" />
+  <path d="M387.5 399V581" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5" />
+  <text x="387.5" y="611" font-size="19" fill="var(--muted)" font-weight="550" text-anchor="middle">0.5 s</text>
+  <path d="M446.75 399V581" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5" />
+  <path d="M506 399V581" stroke="var(--rule)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5" />
+  <text x="506" y="611" font-size="19" fill="var(--muted)" font-weight="550" text-anchor="middle">1 s</text>
+  <path d="M269 562.8 L269.988 557.68 L270.975 554.13 L271.962 551.528 L272.95 549.595 L273.938 548.172 L274.925 547.158 L275.913 546.477 L276.9 546.072 L277.887 545.896 L278.875 545.905 L279.863 546.058 L280.85 546.317 L281.837 546.638 L282.825 546.979 L283.812 547.294 L284.8 547.535 L285.788 547.651 L286.775 547.594 L287.762 547.316 L288.75 546.776 L289.738 545.943 L290.725 544.824 L291.712 543.678 L292.7 542.561 L293.688 541.461 L294.675 540.37 L295.663 539.279 L296.65 538.18 L297.637 537.066 L298.625 535.932 L299.613 534.772 L300.6 533.581 L301.587 532.355 L302.575 531.102 L303.562 529.947 L304.55 528.909 L305.538 527.98 L306.525 527.152 L307.512 526.42 L308.5 525.777 L309.488 525.218 L310.475 524.738 L311.462 524.335 L312.45 524.005 L313.438 523.743 L314.425 523.548 L315.413 523.417 L316.4 523.348 L317.387 523.338 L318.375 523.385 L319.363 523.488 L320.35 523.645 L321.337 523.854 L322.325 524.114 L323.312 524.423 L324.3 524.781 L325.288 525.186 L326.275 525.638 L327.262 526.134 L328.25 526.675 L329.238 527.259 L330.225 527.886 L331.212 528.555 L332.2 529.265 L333.188 530.015 L334.175 530.806 L335.163 531.637 L336.15 532.507 L337.137 533.416 L338.125 534.364 L339.113 535.351 L340.1 536.376 L341.087 537.44 L342.075 538.542 L343.062 539.683 L344.05 540.864 L345.038 542.085 L346.025 543.347 L347.012 544.651 L348 545.997 L348.988 547.389 L349.975 548.828 L350.962 550.317 L351.95 551.86 L352.938 553.462 L353.925 555.129 L354.913 556.869 L355.9 558.697 L356.887 560.628 L357.875 562.69 L358.863 564.926 L359.85 567.025 L360.837 568.091 L361.825 567.939 L362.812 566.577 L363.8 564.352 L364.788 561.625 L365.775 558.638 L366.762 555.532 L367.75 552.392 L368.738 549.269 L369.725 546.195 L370.712 543.193 L371.7 540.28 L372.688 537.466 L373.675 534.762 L374.663 532.176 L375.65 529.716 L376.637 527.388 L377.625 525.199 L378.613 523.155 L379.6 521.263 L380.587 519.531 L381.575 517.964 L382.562 516.571 L383.55 515.36 L384.538 514.34 L385.525 513.522 L386.512 512.916 L387.5 512.536 L388.488 512.041 L389.475 511.124 L390.462 509.849 L391.45 508.284 L392.438 506.495 L393.425 504.546 L394.413 502.495 L395.4 500.393 L396.387 498.29 L397.375 496.225 L398.362 494.237 L399.35 492.357 L400.337 490.613 L401.325 489.031 L402.312 487.631 L403.3 486.433 L404.288 485.455 L405.275 484.712 L406.263 484.221 L407.25 483.998 L408.238 484.059 L409.225 484.425 L410.212 485.121 L411.2 486.175 L412.188 487.05 L413.175 487.205 L414.163 486.684 L415.15 485.544 L416.138 483.853 L417.125 481.684 L418.112 479.113 L419.1 476.213 L420.087 473.052 L421.075 469.7 L422.062 466.271 L423.05 462.825 L424.038 459.321 L425.025 455.715 L426.012 452.071 L427 448.505 L427.987 445.054 L428.975 441.741 L429.962 438.59 L430.95 435.623 L431.938 432.864 L432.925 430.336 L433.913 428.061 L434.9 426.063 L435.888 424.366 L436.875 422.996 L437.863 421.979 L438.85 421.344 L439.837 421.114 L440.825 421.082 L441.812 421.146 L442.8 421.308 L443.788 421.573 L444.775 421.944 L445.763 422.425 L446.75 423.016 L447.737 423.722 L448.725 424.543 L449.712 425.479 L450.7 426.532 L451.688 427.702 L452.675 428.987 L453.663 430.385 L454.65 431.896 L455.637 433.515 L456.625 435.239 L457.612 437.065 L458.6 438.986 L459.587 440.998 L460.575 443.092 L461.562 445.262 L462.55 447.498 L463.538 449.792 L464.525 452.132 L465.513 454.525 L466.5 456.982 L467.488 459.513 L468.475 462.14 L469.462 464.987 L470.45 467.199 L471.438 469.084 L472.425 471.157 L473.413 473.43 L474.4 475.914 L475.388 478.621 L476.375 481.56 L477.362 484.742 L478.35 488.117 L479.337 491.575 L480.325 495.116 L481.312 498.716 L482.3 502.365 L483.288 506.051 L484.275 509.757 L485.262 513.462 L486.25 517.137 L487.237 520.744 L488.225 524.236 L489.212 527.552 L490.2 530.618 L491.188 533.344 L492.175 535.63 L493.163 537.367 L494.15 538.455 L495.138 538.746 L496.125 538.887 L497.113 540.278 L498.1 542.748 L499.087 546.127 L500.075 550.266 L501.062 554.997 L502.05 560.065 L503.038 564.937 L504.025 568.257 L505.013 567.658 L506 562.8" stroke="var(--trace)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <circle cx="269" cy="562.8" r="4.7" fill="var(--paper)" stroke="var(--trace)" stroke-width="2.4" />
+  <circle cx="328.25" cy="526.675" r="4.7" fill="var(--paper)" stroke="var(--trace)" stroke-width="2.4" />
+  <circle cx="387.5" cy="512.536" r="4.7" fill="var(--paper)" stroke="var(--trace)" stroke-width="2.4" />
+  <circle cx="446.75" cy="423.016" r="4.7" fill="var(--paper)" stroke="var(--trace)" stroke-width="2.4" />
+  <g id="playhead" transform="translate(446.75 0)">
+    <path d="M0 399V581" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="0" cy="423.016" r="7" fill="var(--hot)" stroke="var(--paper)" stroke-width="2" />
+  </g>
+  <path d="M20 748h500" stroke="var(--rule)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <g transform="translate(82.5 628) scale(0.75)">
+    <g transform="translate(0 87.327)">
+      <g transform="rotate(-0.313)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="var(--far)" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(26.332)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="var(--far)" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(-20.019)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-0.346)">
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(-18.182)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="var(--far)" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-26.364)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-0.346)">
+        <path d="M-7 1 Q-5 -10 -6 -21 C-8 -40 -1 -45 6 -42 Q13 -38 10 -26 Q6 -15 8 0 Q0 6 -7 1Z" fill="#3876b2" />
+        <g transform="translate(3 -41) scale(1)">
+          <g transform="rotate(0.277)">
+            <path d="M-4 0 L-3 -5 Q-8 -11 -4 -17 Q-1 -22 6 -20 Q11 -19 10 -12 L12 -9 L10 -8 Q10 -4 8 -4 L5 -4 L4 1Z" fill="var(--ink)" />
+          </g>
+        </g>
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(28.182)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="#4075ae" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-15.236)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="#4075ae" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-20.675)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="#5597d6" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(7)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="#5597d6" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(1.675)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="#5597d6" />
+                <path d="M-2.8 3 H8.8" stroke="#234d80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="0" cy="0" r="1.7" fill="#234d80" />
+              </g>
+            </g>
+            <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <circle cx="0" cy="0" r="4.7" fill="#ff8e2e" stroke="#934013" stroke-width="0.85" />
+        </g>
+        <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+      <circle cx="0" cy="0" r="2.5" fill="#234d80" />
+    </g>
+  </g>
+  <path d="M25.625 748h113.75" stroke="var(--hot)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" id="sample-0" opacity="0" />
+  <text x="82.5" y="782" font-size="21" fill="var(--muted)" font-weight="550" text-anchor="middle">0.00 s</text>
+  <text x="82.5" y="820" font-size="25" fill="var(--trace)" font-weight="730" text-anchor="middle">7.00°</text>
+  <g transform="translate(207.5 628) scale(0.75)">
+    <g transform="translate(0 85.857)">
+      <g transform="rotate(-19.548)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="var(--far)" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(60.763)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="var(--far)" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(-19.79)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(0.346)">
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(0.578)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="var(--far)" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-21.861)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(0.346)">
+        <path d="M-7 1 Q-5 -10 -6 -21 C-8 -40 -1 -45 6 -42 Q13 -38 10 -26 Q6 -15 8 0 Q0 6 -7 1Z" fill="#3876b2" />
+        <g transform="translate(3 -41) scale(1)">
+          <g transform="rotate(-0.277)">
+            <path d="M-4 0 L-3 -5 Q-8 -11 -4 -17 Q-1 -22 6 -20 Q11 -19 10 -12 L12 -9 L10 -8 Q10 -4 8 -4 L5 -4 L4 1Z" fill="var(--ink)" />
+          </g>
+        </g>
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(9.422)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="#4075ae" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-19.739)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="#4075ae" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-12.875)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="#5597d6" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(20.894)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="#5597d6" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(-8.019)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="#5597d6" />
+                <path d="M-2.8 3 H8.8" stroke="#234d80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="0" cy="0" r="1.7" fill="#234d80" />
+              </g>
+            </g>
+            <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <circle cx="0" cy="0" r="4.7" fill="#ff8e2e" stroke="#934013" stroke-width="0.85" />
+        </g>
+        <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+      <circle cx="0" cy="0" r="2.5" fill="#234d80" />
+    </g>
+  </g>
+  <path d="M150.625 748h113.75" stroke="var(--hot)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" id="sample-1" opacity="0" />
+  <text x="207.5" y="782" font-size="21" fill="var(--muted)" font-weight="550" text-anchor="middle">0.25 s</text>
+  <text x="207.5" y="820" font-size="25" fill="var(--trace)" font-weight="730" text-anchor="middle">20.89°</text>
+  <g transform="translate(332.5 628) scale(0.75)">
+    <g transform="translate(0 87.327)">
+      <g transform="rotate(-20.675)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="var(--far)" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(7)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="var(--far)" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(1.675)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-0.346)">
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(28.182)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="var(--far)" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-15.236)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-0.346)">
+        <path d="M-7 1 Q-5 -10 -6 -21 C-8 -40 -1 -45 6 -42 Q13 -38 10 -26 Q6 -15 8 0 Q0 6 -7 1Z" fill="#3876b2" />
+        <g transform="translate(3 -41) scale(1)">
+          <g transform="rotate(0.277)">
+            <path d="M-4 0 L-3 -5 Q-8 -11 -4 -17 Q-1 -22 6 -20 Q11 -19 10 -12 L12 -9 L10 -8 Q10 -4 8 -4 L5 -4 L4 1Z" fill="var(--ink)" />
+          </g>
+        </g>
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(-18.182)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="#4075ae" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-26.364)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="#4075ae" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-0.313)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="#5597d6" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(26.332)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="#5597d6" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(-20.019)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="#5597d6" />
+                <path d="M-2.8 3 H8.8" stroke="#234d80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="0" cy="0" r="1.7" fill="#234d80" />
+              </g>
+            </g>
+            <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <circle cx="0" cy="0" r="4.7" fill="#ff8e2e" stroke="#934013" stroke-width="0.85" />
+        </g>
+        <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+      <circle cx="0" cy="0" r="2.5" fill="#234d80" />
+    </g>
+  </g>
+  <path d="M275.625 748h113.75" stroke="var(--hot)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" id="sample-2" opacity="0" />
+  <text x="332.5" y="782" font-size="21" fill="var(--muted)" font-weight="550" text-anchor="middle">0.50 s</text>
+  <text x="332.5" y="820" font-size="25" fill="var(--trace)" font-weight="730" text-anchor="middle">26.33°</text>
+  <g transform="translate(457.5 628) scale(0.75)">
+    <g transform="translate(0 85.857)">
+      <g transform="rotate(-12.875)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="var(--far)" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(20.894)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="var(--far)" />
+            <g transform="translate(0 36) scale(1)">
+              <g transform="rotate(-8.019)">
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(0.346)">
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(9.422)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="var(--far)" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-19.739)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="var(--far)" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(0.346)">
+        <path d="M-7 1 Q-5 -10 -6 -21 C-8 -40 -1 -45 6 -42 Q13 -38 10 -26 Q6 -15 8 0 Q0 6 -7 1Z" fill="#3876b2" />
+        <g transform="translate(3 -41) scale(1)">
+          <g transform="rotate(-0.277)">
+            <path d="M-4 0 L-3 -5 Q-8 -11 -4 -17 Q-1 -22 6 -20 Q11 -19 10 -12 L12 -9 L10 -8 Q10 -4 8 -4 L5 -4 L4 1Z" fill="var(--ink)" />
+          </g>
+        </g>
+        <g transform="translate(2 -37) scale(1)">
+          <g transform="rotate(0.578)">
+            <path d="M-4 0 Q0 -6 4 0 L3.1 20 Q0 24 -3.1 20Z" fill="#4075ae" />
+            <g transform="translate(0 20) scale(1)">
+              <g transform="rotate(-21.861)">
+                <path d="M-3 0 Q0 -4 3 0 L2 14 Q3 16 2 20 Q0 22 -1.6 20 L-2 15Z" fill="#4075ae" />
+              </g>
             </g>
           </g>
         </g>
       </g>
       <g transform="rotate(-19.548)">
-        <path d="M-6 -2 Q0 -7 5 -2 Q8 6 5 20 L3.6 36 Q1 40 -3.8 36 L-6 17 Q-8 4 -6 -2Z" fill="#d2ddd1" />
-        <g transform="translate(0 36)">
-          <g id="near-knee" transform="rotate(60.763)">
-            <path d="M-3.7 -1 Q0 -4.5 3.8 -1 Q6 7 3.7 17 L1.9 35 Q-0.5 38 -2.4 35 L-4 16 Q-5.5 6 -3.7 -1Z" fill="#d2ddd1" />
-            <g transform="translate(0 36)">
+        <path d="M-7 0 C-7 -9 6 -9 7 0 Q8 8 5.6 20 L4 36 Q0 41 -4 36 C-5 22 -8 13 -7 0Z" fill="#5597d6" />
+        <g transform="translate(0 36) scale(1)">
+          <g transform="rotate(60.763)">
+            <path d="M-4 0 Q0 -6 4 0 L3.6 15 L2.1 36 L-2.3 36 C-3 22 -7.9 13 -4 0Z" fill="#5597d6" />
+            <g transform="translate(0 36) scale(1)">
               <g transform="rotate(-19.79)">
-                <path d="M-2.7 -2 L2 -2 Q4 .1 7 .2 Q11 .5 11.4 2.5 Q10.8 3.6 8.5 3.6 L-3.3 3.4 Q-4.6 2.2 -2.7 -2Z" fill="#a9bda9" />
+                <path d="M-2.4 -2 L2 -2 Q4 0 8 .3 Q11.1 .8 9 3.4 H-3.3 Q-4 1 -2.4 -2Z" fill="#5597d6" />
+                <path d="M-2.8 3 H8.8" stroke="#234d80" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="0" cy="0" r="1.7" fill="#234d80" />
               </g>
             </g>
-            <circle r="3.7" fill="#ffbd59" stroke="#13211e" stroke-width="1.25" />
+            <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
           </g>
+          <circle cx="0" cy="0" r="4.7" fill="#ff8e2e" stroke="#934013" stroke-width="0.85" />
         </g>
+        <path d="M0 0V36" stroke="#234d80" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" />
       </g>
-      <path d="M-6 -2 Q-7 -11 -5 -25 Q-5 -39 1 -42 Q5 -44 9 -40 Q13 -34 10 -26 Q7 -18 8 -11 L8 -1 Q1 2 -6 -2Z" fill="#aec6b1" />
-      <path d="M0 -42 L1 -47 Q-2 -51 -.8 -56 Q1 -62 7 -61 Q13 -60 13.4 -55 L13.3 -53 L15 -50.6 L13.2 -49.8 Q13.5 -45.6 10 -45.8 L7.4 -46 L7.2 -41 Q4 -39.6 0 -42Z" fill="#e0e7d6" />
-      <g transform="translate(2 -37)">
-        <g transform="rotate(-3.748)">
-          <path d="M-3.7 0 Q0 -4 3.7 0 L3 20 Q0 23 -2.8 20Z" fill="#e0e7d6" />
-          <g transform="translate(0 20)">
-            <g transform="rotate(-19.937)">
-              <path d="M-2.9 -1 Q0 -3 2.9 -1 L2.1 14 Q4.1 17.2 2.6 20 Q1.6 22 -.8 20 L-2 16Z" fill="#e0e7d6" />
-            </g>
-          </g>
-        </g>
-      </g>
+      <circle cx="0" cy="0" r="2.5" fill="#234d80" />
     </g>
   </g>
-  <text x="212" y="213" font-size="18" font-weight="640" text-anchor="end" fill="var(--muted)">0°</text>
-  <path d="M223 207H502" fill="none" stroke="var(--line)" stroke-width="1.6" />
-  <text x="212" y="156" font-size="18" font-weight="640" text-anchor="end" fill="var(--muted)">30°</text>
-  <path d="M223 150H502" fill="none" stroke="var(--line)" stroke-width="1.6" />
-  <text x="212" y="99" font-size="18" font-weight="640" text-anchor="end" fill="var(--muted)">60°</text>
-  <path d="M223 93H502" fill="none" stroke="var(--line)" stroke-width="1.6" />
-  <path d="M223 74V207" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
-  <text x="223" y="234" font-size="18" font-weight="560" text-anchor="middle" fill="var(--muted)">0 s</text>
-  <path d="M292.75 74V207" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
-  <path d="M362.5 74V207" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
-  <text x="362.5" y="234" font-size="18" font-weight="560" text-anchor="middle" fill="var(--muted)">0.5 s</text>
-  <path d="M432.25 74V207" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
-  <path d="M502 74V207" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 5" />
-  <text x="502" y="234" font-size="18" font-weight="560" text-anchor="middle" fill="var(--muted)">1 s</text>
-  <path d="M223 193.7 L227.359 184.365 L231.719 181.601 L236.078 181.507 L240.438 182.369 L244.797 182.452 L249.156 180.142 L253.516 177.11 L257.875 174.066 L262.234 170.762 L266.594 167.943 L270.953 166.143 L275.312 165.159 L279.672 164.86 L284.031 165.158 L288.391 165.988 L292.75 167.301 L297.109 169.061 L301.469 171.241 L305.828 173.825 L310.188 176.807 L314.547 180.196 L318.906 184.029 L323.266 188.407 L327.625 193.62 L331.984 197.57 L336.344 191.766 L340.703 183.246 L345.062 175.187 L349.422 168.238 L353.781 162.698 L358.141 158.833 L362.5 156.969 L366.859 154.164 L371.219 148.865 L375.578 143.244 L379.938 138.769 L384.297 136.349 L388.656 136.649 L393.016 138.407 L397.375 134.423 L401.734 126.286 L406.094 116.77 L410.453 107.039 L414.812 98.747 L419.172 92.825 L423.531 90.208 L427.891 90.344 L432.25 91.55 L436.609 93.919 L440.969 97.477 L445.328 102.161 L449.688 107.807 L454.047 114.135 L458.406 121.157 L462.766 127.131 L467.125 134.333 L471.484 143.587 L475.844 153.582 L480.203 163.614 L484.562 172.174 L488.922 176.13 L493.281 180.205 L497.641 192.629 L502 193.7" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linejoin="round" />
-  <circle cx="223" cy="193.7" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
-  <circle cx="292.75" cy="167.301" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
-  <circle cx="362.5" cy="156.969" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
-  <circle cx="432.25" cy="91.55" r="4.8" fill="var(--paper)" stroke="var(--green)" stroke-width="2.5" />
-  <g id="playhead" transform="translate(432.25 0)">
-    <path d="M0 74V207" stroke="var(--gold)" stroke-width="2" />
-    <circle r="6.5" fill="var(--gold)" stroke="var(--paper)" stroke-width="2" cy="91.55" />
-  </g>
-  <text x="22" y="275" font-size="21" font-weight="640" text-anchor="start" fill="var(--ink)">Camera samples</text>
-  <rect x="22.0" y="287" width="117.0" height="88" rx="7" fill="var(--card)" stroke="var(--line)" />
-  <rect x="23.0" y="288" width="115.0" height="86" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-0" opacity="0" />
-  <text x="80.5" y="320" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.00 s</text>
-  <text x="80.5" y="353" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">7.00°</text>
-  <rect x="146.0" y="287" width="117.0" height="88" rx="7" fill="var(--card)" stroke="var(--line)" />
-  <rect x="147.0" y="288" width="115.0" height="86" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-1" opacity="0" />
-  <text x="204.5" y="320" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.25 s</text>
-  <text x="204.5" y="353" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">20.89°</text>
-  <rect x="270.0" y="287" width="117.0" height="88" rx="7" fill="var(--card)" stroke="var(--line)" />
-  <rect x="271.0" y="288" width="115.0" height="86" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-2" opacity="0" />
-  <text x="328.5" y="320" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.50 s</text>
-  <text x="328.5" y="353" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">26.33°</text>
-  <rect x="394.0" y="287" width="117.0" height="88" rx="7" fill="var(--card)" stroke="var(--line)" />
-  <rect x="395.0" y="288" width="115.0" height="86" rx="6" fill="none" stroke="var(--green)" stroke-width="3" id="sample-3" opacity="1" />
-  <text x="452.5" y="320" font-size="20" font-weight="560" text-anchor="middle" fill="var(--muted)">0.75 s</text>
-  <text x="452.5" y="353" font-size="23" font-weight="740" text-anchor="middle" fill="var(--green)">60.76°</text>
-</g>
-</g>
+  <path d="M400.625 748h113.75" stroke="var(--hot)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" id="sample-3" opacity="1" />
+  <text x="457.5" y="782" font-size="21" fill="var(--muted)" font-weight="550" text-anchor="middle">0.75 s</text>
+  <text x="457.5" y="820" font-size="25" fill="var(--trace)" font-weight="730" text-anchor="middle">60.76°</text>
 </svg>

@@ -2,8 +2,8 @@
 <title id="title">Fuse bias add + ReLU</title>
 <desc id="desc">A matmul, bias add, and ReLU graph has a 2 by 4 float32 intermediate between the last two operations. The separate plan writes and reads its 32 bytes. The fused plan skips both transfers. Whole-graph modeled traffic falls from 248 to 184 bytes, saving 64 bytes or 25.8 percent, with 64 scalar operations in both plans.</desc>
 <style>
-:root{color-scheme:light dark;--ink:#19251e;--muted:#44594d;--line:#b7cabe;--card:#ffffff;--paper:#f6f9f6;--read:#15597b;--green:#146431;--wash:#def3e2;--gold:#794508;--cell:#fff1d3;--bluebar:#d2eaf8;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
-@media(prefers-color-scheme:dark){:root{--ink:#edf5ef;--muted:#b9cbbf;--line:#425b4e;--card:#17211e;--paper:#0d1117;--read:#a6dcff;--green:#91ed9a;--wash:#173925;--gold:#ffce79;--cell:#372b16;--bluebar:#15364c;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
+:root{color-scheme:light dark;--ink:#101e39;--muted:#4d5b73;--line:#c8d4e6;--card:#ffffff;--paper:#f9faff;--read:#1b4782;--fused:#632cc3;--wash:#efeaff;--gold:#824008;--cell:#fff1d3;--bluebar:#dceaff;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
+@media(prefers-color-scheme:dark){:root{--ink:#f3f6ff;--muted:#bcc9e2;--line:#3c4861;--card:#192135;--paper:#0d1117;--read:#a6dcff;--fused:#c7afff;--wash:#2c204c;--gold:#ffce79;--cell:#372b16;--bluebar:#1a3356;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
 </style>
 <g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
 <rect x="1" y="1" width="1038" height="498" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
@@ -33,9 +33,9 @@
 <path d="M 878 193 H 916 M 910 187 L 916 193 L 910 199" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="930" y="200" fill="var(--muted)" font-size="20" font-weight="600" text-anchor="start">Output</text>
 <text x="36" y="292" fill="var(--ink)" font-size="25" font-weight="720" text-anchor="start">Fused</text>
-<rect x="165" y="255" width="705" height="60" rx="8" fill="var(--wash)" stroke="var(--green)" stroke-width="1.5"/>
-<text x="517.5" y="293.84" fill="var(--green)" font-size="26" font-weight="700" text-anchor="middle">Bias add + ReLU</text>
-<path d="M 878 285 H 916 M 910 279 L 916 285 L 910 291" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="165" y="255" width="705" height="60" rx="8" fill="var(--wash)" stroke="var(--fused)" stroke-width="1.5"/>
+<text x="517.5" y="293.84" fill="var(--fused)" font-size="26" font-weight="700" text-anchor="middle">Bias add + ReLU</text>
+<path d="M 878 285 H 916 M 910 279 L 916 285 L 910 291" fill="none" stroke="var(--fused)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="930" y="292" fill="var(--muted)" font-size="20" font-weight="600" text-anchor="start">Output</text>
 <path d="M 36 338 H 1004" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="36" y="371" fill="var(--ink)" font-size="24" font-weight="710" text-anchor="start">Modeled bytes across the graph</text>
@@ -52,8 +52,8 @@
 <text x="499.4" y="457" fill="var(--gold)" font-size="19" font-weight="660" text-anchor="middle">64 write</text>
 <text x="581.8" y="458" fill="var(--ink)" font-size="22" font-weight="740" text-anchor="start">184 B</text>
 <path d="M 804 367 V 469" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="827" y="402" fill="var(--green)" font-size="39" font-weight="780" text-anchor="start">−25.8%</text>
-<text x="827" y="432" fill="var(--green)" font-size="24" font-weight="690" text-anchor="start">64 B less</text>
+<text x="827" y="402" fill="var(--fused)" font-size="39" font-weight="780" text-anchor="start">−25.8%</text>
+<text x="827" y="432" fill="var(--fused)" font-size="24" font-weight="690" text-anchor="start">64 B less</text>
 <text x="827" y="462" fill="var(--muted)" font-size="17" font-weight="580" text-anchor="start">64 scalar ops in both</text>
 </g>
 </svg>

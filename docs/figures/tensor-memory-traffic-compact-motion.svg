@@ -2,8 +2,8 @@
 <title id="title">Fuse bias add + ReLU</title>
 <desc id="desc">A matmul, bias add, and ReLU graph has a 2 by 4 float32 intermediate between the last two operations. The separate plan writes and reads its 32 bytes. The fused plan skips both transfers. Whole-graph modeled traffic falls from 248 to 184 bytes, saving 64 bytes or 25.8 percent, with 64 scalar operations in both plans.</desc>
 <style>
-:root{color-scheme:light dark;--ink:#19251e;--muted:#44594d;--line:#b7cabe;--card:#ffffff;--paper:#f6f9f6;--read:#15597b;--green:#146431;--wash:#def3e2;--gold:#794508;--cell:#fff1d3;--bluebar:#d2eaf8;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
-@media(prefers-color-scheme:dark){:root{--ink:#edf5ef;--muted:#b9cbbf;--line:#425b4e;--card:#17211e;--paper:#0d1117;--read:#a6dcff;--green:#91ed9a;--wash:#173925;--gold:#ffce79;--cell:#372b16;--bluebar:#15364c;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
+:root{color-scheme:light dark;--ink:#101e39;--muted:#4d5b73;--line:#c8d4e6;--card:#ffffff;--paper:#f9faff;--read:#1b4782;--fused:#632cc3;--wash:#efeaff;--gold:#824008;--cell:#fff1d3;--bluebar:#dceaff;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
+@media(prefers-color-scheme:dark){:root{--ink:#f3f6ff;--muted:#bcc9e2;--line:#3c4861;--card:#192135;--paper:#0d1117;--read:#a6dcff;--fused:#c7afff;--wash:#2c204c;--gold:#ffce79;--cell:#372b16;--bluebar:#1a3356;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
 
     @media all{
       .cells{animation:store 5.6s ease infinite}
@@ -44,8 +44,8 @@
 <text x="377.5" y="205" fill="var(--gold)" font-size="16" font-weight="580" text-anchor="middle">read</text>
 <path d="M 353 222 H 402 M 396 216 L 402 222 L 396 228" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="26" y="307" fill="var(--ink)" font-size="22" font-weight="720" text-anchor="start">Fused operation</text>
-<rect x="26" y="322" width="488" height="52" rx="8" fill="var(--wash)" stroke="var(--green)" stroke-width="1.5"/>
-<text x="270.0" y="356.16" fill="var(--green)" font-size="24" font-weight="700" text-anchor="middle">Bias add + ReLU</text>
+<rect x="26" y="322" width="488" height="52" rx="8" fill="var(--wash)" stroke="var(--fused)" stroke-width="1.5"/>
+<text x="270.0" y="356.16" fill="var(--fused)" font-size="24" font-weight="700" text-anchor="middle">Bias add + ReLU</text>
 <path d="M 26 397 H 514" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="26" y="429" fill="var(--ink)" font-size="22" font-weight="710" text-anchor="start">Modeled bytes across the graph</text>
 <text x="26" y="471" fill="var(--ink)" font-size="18" font-weight="630" text-anchor="start">Separate</text>
@@ -60,11 +60,11 @@
 <text x="199.0" y="515" fill="var(--read)" font-size="17" font-weight="660" text-anchor="middle">120 read</text>
 <text x="314.0" y="515" fill="var(--gold)" font-size="17" font-weight="660" text-anchor="middle">64 write</text>
 <text x="366.0" y="516" fill="var(--ink)" font-size="19" font-weight="740" text-anchor="start">184 B</text>
-<text x="26" y="565" fill="var(--green)" font-size="26" font-weight="760" text-anchor="start">64 B less · 25.8%</text>
+<text x="26" y="565" fill="var(--fused)" font-size="26" font-weight="760" text-anchor="start">64 B less · 25.8%</text>
 <text x="26" y="587" fill="var(--muted)" font-size="17" font-weight="580" text-anchor="start">64 scalar operations in both plans</text>
 <path class="transfer write" d="M137 222H184" pathLength="100" stroke="var(--gold)" stroke-dasharray="12 120" stroke-width="8" stroke-linecap="round" opacity="0"/>
 <path class="transfer read" d="M353 222H402" pathLength="100" stroke="var(--gold)" stroke-dasharray="12 120" stroke-width="8" stroke-linecap="round" opacity="0"/>
-<path class="transfer bypass" d="M40 367H500" pathLength="100" stroke="var(--green)" stroke-dasharray="12 120" stroke-width="8" stroke-linecap="round" opacity="0"/>
-<rect class="saved" x="121" y="489" width="236" height="40" rx="4" stroke="var(--green)" stroke-width="2.5" fill="none" opacity="0"/>
+<path class="transfer bypass" d="M40 367H500" pathLength="100" stroke="var(--fused)" stroke-dasharray="12 120" stroke-width="8" stroke-linecap="round" opacity="0"/>
+<rect class="saved" x="121" y="489" width="236" height="40" rx="4" stroke="var(--fused)" stroke-width="2.5" fill="none" opacity="0"/>
 </g>
 </svg>

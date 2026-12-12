@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="219" viewBox="0 0 360 219" role="img" aria-labelledby="title desc">
 <title id="title">Microscope tracking and feedback</title><desc id="desc">The controller tracks tool position, corrects motion and observes the next frame. The footage is from the experiment.</desc>
 <style>
-:root{--paper:#ffffff;--surface:#f6f8fa;--ink:#20262b;--muted:#52606b;--accent:#17672e;--signal:#258b38;--wash:#e6f3e7;--rule:#b7c5bb;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--surface:#151a1e;--ink:#e6edf3;--muted:#a9b5bc;--accent:#92e798;--signal:#3cfe45;--wash:#193021;--rule:#48574d}}
+:root{--paper:#ffffff;--surface:#f6f8fa;--ink:#15233a;--muted:#4e5d75;--accent:#085a78;--signal:#0086a4;--wash:#e2f4fb;--rule:#ccd5e2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--surface:#161f31;--ink:#e6edf3;--muted:#bbc9dd;--accent:#84ddff;--signal:#57e6ff;--wash:#163448;--rule:#3c4961}}
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
 .pulse,.focus{opacity:0}
 .demo{display:none}</style>
