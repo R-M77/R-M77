@@ -26,7 +26,7 @@ Modeled traffic falls from **248 to 184 bytes**. Both plans count 64 scalar oper
 
 ## [Gait capture for fall-detection research](https://github.com/R-M77/gait-capture-demo)
 
-**Which sensor reading belongs to this frame?** At Toronto Rehab (UHN), I networked cameras and RFID sensors in an elder care home. Hardware triggers synchronized video, still images and sensor readings. I built Linux tools to manage the recordings and used OpenCV to measure gait.
+**Which sensor reading belongs to this frame?** I networked cameras and RFID sensors in an elder care home for a fall-detection study. Hardware triggers synchronized video, still images and sensor readings. I built Linux tools to manage the recordings and used OpenCV to measure gait.
 
 <a href="https://r-m77.github.io/R-M77/?play=gait"><picture><source media="(max-width: 550px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/gait-capture-system-compact.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/gait-capture-system.svg"><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/gait-capture-system-compact-motion.svg"><img src="docs/figures/gait-capture-system-motion.svg" width="724" alt="Cameras, RFID and a hardware trigger feed synchronized recording and OpenCV analysis. In the synthetic stride, knee flexion reaches 60.76 degrees at the fourth camera sample, 0.75 seconds in."></picture></a>
 

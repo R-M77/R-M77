@@ -8,7 +8,7 @@
 <g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
 <rect x="1" y="1" width="1038" height="738" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
 <text x="36" y="56" fill="var(--ink)" font-size="40" font-weight="780" text-anchor="start">Gait capture system</text>
-<text x="36" y="90" fill="var(--muted)" font-size="24" font-weight="520" text-anchor="start">Toronto Rehab (UHN) · Fall-detection research</text>
+<text x="36" y="90" fill="var(--muted)" font-size="24" font-weight="520" text-anchor="start">Fall-detection research</text>
 <rect x="36" y="116" width="310" height="258" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="57" y="157" fill="var(--ink)" font-size="26" font-weight="750" text-anchor="start">Capture network</text>
 <path d="M 57 172 H 325" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
