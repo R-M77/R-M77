@@ -36,7 +36,7 @@ The [skills strip](skills.svg) pairs five local Devicon marks with examples of t
 The profile and project demo page share SVGs in `docs/figures/`.
 Each diagram has desktop and compact layouts. Files ending in `-motion.svg` add animation. The profile and viewer select stills when reduced motion is enabled. The viewer also lets readers switch manually.
 
-In the tensor comparison, amber pulses mark the separate write and read. The violet path highlights fusion. The animation illustrates data flow. Timing has no relation to measured hardware performance.
+Each block represents eight bytes of modeled traffic. Four amber blocks mark writes and four violet blocks mark reads of the intermediate. Fusion removes all eight, leaving 23 blocks (184 bytes). The animation illustrates the comparison without measuring execution time.
 
 In the gait demo, the near knee, chart cursor and selected frame follow one synthetic second over 2.5 seconds of playback. The joint angles and chart share 240 intervals. Ground marks travel at the stance foot’s speed. The arc measures the bend between the extended thigh axis and the shin. The still shows the fourth frame at 0.75 seconds. The pose model and SVG helpers come from [gait-capture-demo](https://github.com/R-M77/gait-capture-demo/tree/ea5c6bf5fd6c70b6c73ec5ebce3fe66ed96d8c96) under [its MIT license](GAIT-LICENSE.txt).
 
@@ -47,9 +47,19 @@ In the gait demo, the near knee, chart cursor and selected frame follow one synt
 
 ## Animated project figures
 
-Cyan marks the microscope feedback loop and burnt orange marks the JetsonCast signal path. The original footage and banner retain their colors. The README selects a static SVG companion when reduced motion is enabled. Compact layouts use the same evidence as their desktop versions.
+The README selects a static SVG companion when reduced motion is enabled. Compact layouts use the same evidence as their desktop versions.
 
 | Figure | Source and meaning |
 | --- | --- |
-| `figures/control-loop*.svg` | The microscope filmstrip uses the 36 frames and frame durations of `microsurgery.gif`. After the excerpt, it holds on the final frame. The arrows summarize position tracking and feedback. |
-| `figures/jetsoncast.svg` | Plays the frames of the [public JetsonCast banner](https://github.com/R-M77/JetsonCast/blob/73675d73422fdc0a0f52283cd4232fd86f1a11a8/assets/previews/banner.gif) on an SVG timeline that repeats every 4.8 seconds. The artwork and step labels advance together above the signal path. Reduced motion uses the project's banner poster. |
+| `figures/control-loop*.svg` | The microscope filmstrip preserves the 36 frame durations of `microsurgery.gif`. The added bracket and chart show horizontal separation in source pixels. The animation holds the final frame for 2.4 seconds. |
+| `figures/jetsoncast*.svg` | An original illustration of phone controls, the Linux receiver and HDMI output. The board is schematic and the landscape is illustrative. The demo link opens the actual video. |
+
+### Measuring the overlay gap
+
+Use the 480 × 215 GIF at its original size. In each frame, subtract the center column of the red target ring (140) from the first column of the green rectangle’s left edge. The edge starts at column 378 and ends at 182. Ignore the horizontal guide through the ring. The image annotations introduce roughly 1–2 pixels of uncertainty. These numbers describe the visible overlays only. They do not establish a physical distance or positioning accuracy.
+
+The chart holds each sample until the next frame. The changes below include the initial sample.
+
+| Frame start (ms) | 0 | 330 | 2830 | 3170 | 3670 | 4000 | 4330 | 4830 | 5170 | 5670 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gap (px) | 238 | 236 | 196 | 158 | 118 | 88 | 64 | 54 | 46 | 42 |

@@ -5,14 +5,14 @@ const items = {
   lens: {},
   gait: {
     title: "Matching frames to sensor readings",
-    intro: "The orange arc shows how far the knee bends. Follow the same angle on the blue curve. The underline marks the latest of four camera frames during one synthetic stride.",
+    intro: "The gold arc shows the bend at the knee. Follow the angle on the curve as the walker takes one stride. The underline marks the latest of four synthetic camera frames.",
     diagram: "gait-capture-system",
     alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research. A synthetic walker and knee angle plot share a clock. The fourth sample at 0.75 seconds shows 60.76 degrees.",
     repo: "gait-capture-demo#use-the-timing-example", action: "Try matching a frame in Python"
   },
   fusion: {
     title: "Where did the 64 bytes go?",
-    intro: "The amber path writes and reads eight float32 values. The violet path skips both transfers. The bars count modeled bytes across the graph. Animation timing is illustrative.",
+    intro: "Each block represents eight bytes of modeled traffic. Fusing bias addition with ReLU removes four blocks of writes and four blocks of reads. Both plans use 64 scalar operations.",
     diagram: "tensor-memory-traffic",
     alt: "Modeled traffic falls from 248 to 184 bytes with 64 scalar operations in both plans.",
     repo: "mlir-cost-model-lab#run-a-reproducible-example", action: "Reproduce the byte counts"
@@ -21,12 +21,12 @@ const items = {
     title: "Tracking a tool under the microscope",
     intro: "Follow the green box in this six-second recording from my graduate research. The tool approaches the red target as the controller corrects its motion.",
     video: "./microsurgery-clip.mp4", repo: "Automated_Microsurgery#try-template-matching",
-    action: "Try the OpenCV tracker", links: [["Feedback loop", "?play=control"], ["Research note", "./notes/microscope-feedback/"]]
+    action: "Try the OpenCV tracker", links: [["Measure the gap", "?play=control"], ["Research note", "./notes/microscope-feedback/"]]
   },
   control: {
-    group: "clip", title: "Visual feedback in robotic positioning",
-    intro: "Each microscope frame supplies a new estimate of the tool’s position. The controller uses the gap between the tool and target to correct the next move.",
-    figure: "control-loop", alt: "Microscope footage and the cycle of tracking, correction and observation.",
+    group: "clip", title: "How the tool closes the gap",
+    intro: "The bracket measures the horizontal gap between the red target’s center and the left edge of the green box. The values are approximate pixel counts from the 480-pixel-wide clip.",
+    figure: "control-loop", alt: "The horizontal gap between the two overlays shrinks from about 238 to 42 pixels over six seconds.",
     repo: "Automated_Microsurgery", links: [["Watch the original clip", "?play=clip"]]
   },
   jetson: {
@@ -43,7 +43,7 @@ const items = {
   cast: {
     group: "jetson", title: "How JetsonCast connects",
     intro: "The phone sends commands over the network. The receiver handles playback and sends video and audio to the TV.",
-    figure: "jetsoncast", alt: "The signal path from phone to receiver to television.",
+    figure: "jetsoncast", alt: "An illustrated phone controls a Jetson Orin Nano that sends video and audio to a TV over HDMI.",
     repo: "JetsonCast", links: [["Watch the demo", "?play=jetson"]]
   },
   banner: {

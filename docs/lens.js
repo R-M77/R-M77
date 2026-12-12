@@ -25,14 +25,14 @@ function startLens() {
     }
     const line = document.createElementNS(grid.namespaceURI, "path");
     line.setAttribute("d", path.join(" "));
-    line.setAttribute("stroke", "#88e4ff");
+    line.setAttribute("stroke", "#eeede5");
     line.setAttribute("fill", "none");
     const dot = document.createElementNS(grid.namespaceURI, "circle");
     dot.setAttribute("cx", 100*point[0]);
     dot.setAttribute("cy", 100*point[1]);
     dot.setAttribute("r", 6);
-    dot.setAttribute("fill", "#ffab40");
-    dot.setAttribute("stroke", "#0a1b39");
+    dot.setAttribute("fill", "#ffc347");
+    dot.setAttribute("stroke", "#232323");
     grid.replaceChildren(line, dot);
   }
 

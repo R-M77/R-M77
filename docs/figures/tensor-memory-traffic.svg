@@ -1,59 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
-<title id="title">Fuse bias add + ReLU</title>
-<desc id="desc">A matmul, bias add, and ReLU graph has a 2 by 4 float32 intermediate between the last two operations. The separate plan writes and reads its 32 bytes. The fused plan skips both transfers. Whole-graph modeled traffic falls from 248 to 184 bytes, saving 64 bytes or 25.8 percent, with 64 scalar operations in both plans.</desc>
-<style>
-:root{color-scheme:light dark;--ink:#101e39;--muted:#4d5b73;--line:#c8d4e6;--card:#ffffff;--paper:#f9faff;--read:#1b4782;--fused:#632cc3;--wash:#efeaff;--gold:#824008;--cell:#fff1d3;--bluebar:#dceaff;--goldbar:#ffe3ab;--cellborder:#b08748;--cellfill:#eac071}
-@media(prefers-color-scheme:dark){:root{--ink:#f3f6ff;--muted:#bcc9e2;--line:#3c4861;--card:#192135;--paper:#0d1117;--read:#a6dcff;--fused:#c7afff;--wash:#2c204c;--gold:#ffce79;--cell:#372b16;--bluebar:#1a3356;--goldbar:#4c3310;--cellborder:#cca863;--cellfill:#906623}}
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="name desc">
+  <title id="name">Memory traffic</title>
+  <desc id="desc">Modeled bytes across the graph. Each square represents 8 bytes. Fusion eliminates a 32-byte write and a 32-byte read. Bytes fall from 248 to 184, a 25.8 percent reduction at the same 64 scalar operations.</desc>
+  <style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#232323;--sub:#565653;--rule:#d6d6d1;--coral:#ce422c;--amber:#b57000;--violet:#8546ae;--mint:#177a50}
+@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--ink:#f2f1eb;--sub:#bdbdb7;--rule:#444445;--coral:#ff8873;--amber:#fac253;--violet:#d7a3ff;--mint:#90e0ad}}
+text{font-family:system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
 </style>
-<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
-<rect x="1" y="1" width="1038" height="498" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
-<text x="36" y="59" fill="var(--ink)" font-size="42" font-weight="780" text-anchor="start">Fuse bias add + ReLU</text>
-<text x="36" y="93" fill="var(--muted)" font-size="24" font-weight="520" text-anchor="start">Matmul → bias add → ReLU</text>
-<path d="M 36 118 H 1004" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="36" y="198" fill="var(--ink)" font-size="25" font-weight="720" text-anchor="start">Separate</text>
-<rect x="165" y="159" width="155" height="65" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
-<text x="242.5" y="199.66" fill="var(--ink)" font-size="24" font-weight="700" text-anchor="middle">Bias add</text>
-<rect x="432" y="136" width="180" height="112" rx="8" fill="var(--cell)" stroke="var(--cellborder)" stroke-width="1.5"/>
-<text x="522.0" y="162" fill="var(--gold)" font-size="20" font-weight="730" text-anchor="middle">32 B intermediate</text>
-<rect x="488.0" y="173" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="506.0" y="173" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="524.0" y="173" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="542.0" y="173" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="488.0" y="191" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="506.0" y="191" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="524.0" y="191" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<rect x="542.0" y="191" width="14" height="14" rx="2" fill="var(--cellfill)" stroke="var(--gold)" stroke-width="0.8"/>
-<text x="522.0" y="235" fill="var(--gold)" font-size="19" font-weight="620" text-anchor="middle">2 × 4 float32</text>
-<rect x="725" y="159" width="145" height="65" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
-<text x="797.5" y="199.66" fill="var(--ink)" font-size="24" font-weight="700" text-anchor="middle">ReLU</text>
-<text x="373" y="177" fill="var(--gold)" font-size="18" font-weight="700" text-anchor="middle">32 B write</text>
-<path d="M 328 193 H 421 M 415 187 L 421 193 L 415 199" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="668" y="177" fill="var(--gold)" font-size="18" font-weight="700" text-anchor="middle">32 B read</text>
-<path d="M 620 193 H 714 M 708 187 L 714 193 L 708 199" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 878 193 H 916 M 910 187 L 916 193 L 910 199" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="930" y="200" fill="var(--muted)" font-size="20" font-weight="600" text-anchor="start">Output</text>
-<text x="36" y="292" fill="var(--ink)" font-size="25" font-weight="720" text-anchor="start">Fused</text>
-<rect x="165" y="255" width="705" height="60" rx="8" fill="var(--wash)" stroke="var(--fused)" stroke-width="1.5"/>
-<text x="517.5" y="293.84" fill="var(--fused)" font-size="26" font-weight="700" text-anchor="middle">Bias add + ReLU</text>
-<path d="M 878 285 H 916 M 910 279 L 916 285 L 910 291" fill="none" stroke="var(--fused)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="930" y="292" fill="var(--muted)" font-size="20" font-weight="600" text-anchor="start">Output</text>
-<path d="M 36 338 H 1004" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="36" y="371" fill="var(--ink)" font-size="24" font-weight="710" text-anchor="start">Modeled bytes across the graph</text>
-<text x="36" y="412" fill="var(--ink)" font-size="21" font-weight="620" text-anchor="start">Separate</text>
-<rect x="165" y="388" width="334.40000000000003" height="34" rx="2" fill="var(--bluebar)" stroke="none" stroke-width="1.5"/>
-<rect x="499.40000000000003" y="388" width="211.20000000000002" height="34" rx="2" fill="var(--goldbar)" stroke="none" stroke-width="1.5"/>
-<text x="332.20000000000005" y="411" fill="var(--read)" font-size="19" font-weight="660" text-anchor="middle">152 read</text>
-<text x="605.0" y="411" fill="var(--gold)" font-size="19" font-weight="660" text-anchor="middle">96 write</text>
-<text x="722.6" y="412" fill="var(--ink)" font-size="22" font-weight="740" text-anchor="start">248 B</text>
-<text x="36" y="458" fill="var(--ink)" font-size="21" font-weight="620" text-anchor="start">Fused</text>
-<rect x="165" y="434" width="264.0" height="34" rx="2" fill="var(--bluebar)" stroke="none" stroke-width="1.5"/>
-<rect x="429.0" y="434" width="140.8" height="34" rx="2" fill="var(--goldbar)" stroke="none" stroke-width="1.5"/>
-<text x="297.0" y="457" fill="var(--read)" font-size="19" font-weight="660" text-anchor="middle">120 read</text>
-<text x="499.4" y="457" fill="var(--gold)" font-size="19" font-weight="660" text-anchor="middle">64 write</text>
-<text x="581.8" y="458" fill="var(--ink)" font-size="22" font-weight="740" text-anchor="start">184 B</text>
-<path d="M 804 367 V 469" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="827" y="402" fill="var(--fused)" font-size="39" font-weight="780" text-anchor="start">−25.8%</text>
-<text x="827" y="432" fill="var(--fused)" font-size="24" font-weight="690" text-anchor="start">64 B less</text>
-<text x="827" y="462" fill="var(--muted)" font-size="17" font-weight="580" text-anchor="start">64 scalar ops in both</text>
-</g>
+  <rect x="0" y="7" width="50" height="35" rx="0" fill="var(--ink)" />
+  <text x="25" y="32" font-size="23" fill="var(--paper)" font-weight="760" text-anchor="middle" class="mono">02</text>
+  <text x="65" y="34" font-size="30" fill="var(--ink)" font-weight="760" text-anchor="start">Memory traffic</text>
+  <text x="922" y="32" font-size="19" fill="var(--sub)" font-weight="550" text-anchor="end" class="mono">BIAS ADD   +   ReLU</text>
+  <rect x="952" y="13" width="8" height="8" rx="0" fill="var(--violet)" />
+  <rect x="944" y="21" width="8" height="8" rx="0" fill="var(--violet)" />
+  <rect x="936" y="29" width="8" height="8" rx="0" fill="var(--violet)" />
+  <path d="M0 56H960" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linejoin="round" />
+  <text x="0" y="106" font-size="25" fill="var(--ink)" font-weight="680" text-anchor="start">Separate</text>
+  <text x="818" y="106" font-size="25" fill="var(--ink)" font-weight="710" text-anchor="end" class="mono">248 B</text>
+  <rect x="148" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="166.6" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="185.2" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="203.8" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="222.4" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="241" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="259.6" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="278.2" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="296.8" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="315.4" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="334" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="352.6" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="371.2" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="389.8" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="408.4" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="427" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="445.6" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="464.2" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="482.8" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="501.4" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="520" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="538.6" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="557.2" y="89" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="575.8" y="89" width="15.6" height="15.6" rx="0" fill="var(--amber)" />
+  <rect x="594.4" y="89" width="15.6" height="15.6" rx="0" fill="var(--amber)" />
+  <rect x="613" y="89" width="15.6" height="15.6" rx="0" fill="var(--amber)" />
+  <rect x="631.6" y="89" width="15.6" height="15.6" rx="0" fill="var(--amber)" />
+  <rect x="650.2" y="89" width="15.6" height="15.6" rx="0" fill="var(--violet)" />
+  <rect x="668.8" y="89" width="15.6" height="15.6" rx="0" fill="var(--violet)" />
+  <rect x="687.4" y="89" width="15.6" height="15.6" rx="0" fill="var(--violet)" />
+  <rect x="706" y="89" width="15.6" height="15.6" rx="0" fill="var(--violet)" />
+  <text x="0" y="159" font-size="25" fill="var(--ink)" font-weight="680" text-anchor="start">Fused</text>
+  <text x="818" y="159" font-size="25" fill="var(--ink)" font-weight="710" text-anchor="end" class="mono">184 B</text>
+  <rect x="148" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="166.6" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="185.2" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="203.8" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="222.4" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="241" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="259.6" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="278.2" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="296.8" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="315.4" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="334" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="352.6" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="371.2" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="389.8" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="408.4" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="427" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="445.6" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="464.2" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="482.8" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="501.4" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="520" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="538.6" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="557.2" y="142" width="15.6" height="15.6" rx="0" fill="var(--ink)" />
+  <rect x="576.8" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="595.4" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="614" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="632.6" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="651.2" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="669.8" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="688.4" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <rect x="707" y="143" width="13.6" height="13.6" rx="0" fill="none" stroke="var(--rule)" stroke-width="1.5" />
+  <path d="M841 77V175" stroke="var(--rule)" stroke-width="2" fill="none" stroke-linejoin="round" />
+  <text x="902" y="111" font-size="24" fill="var(--ink)" font-weight="550" text-anchor="middle" class="mono">8 B</text>
+  <text x="902" y="141" font-size="18" fill="var(--sub)" font-weight="550" text-anchor="middle" class="mono">per block</text>
+  <path d="M0 192H960" stroke="var(--rule)" stroke-width="1.6" fill="none" stroke-linejoin="round" />
+  <rect x="0" y="214" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="17" y="214" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="34" y="214" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="51" y="214" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="0" y="231" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="17" y="231" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="34" y="231" width="14" height="14" rx="0" fill="var(--ink)" />
+  <rect x="51" y="231" width="14" height="14" rx="0" fill="var(--ink)" />
+  <text x="0" y="273" font-size="18" fill="var(--sub)" font-weight="550" text-anchor="start" class="mono">2 × 4</text>
+  <text x="0" y="296" font-size="17" fill="var(--sub)" font-weight="550" text-anchor="start" class="mono">float32</text>
+  <path d="M183 222h-49v8H88m8 -6l-8 6 8 6" stroke="var(--amber)" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+  <path d="M88 254h46v13h49m-8 -6l8 6 -8 6" stroke="var(--violet)" stroke-width="2.4" fill="none" stroke-linejoin="round" />
+  <rect x="210" y="215" width="16" height="16" rx="0" fill="var(--amber)" />
+  <text x="236" y="230" font-size="24" fill="var(--amber)" font-weight="680" text-anchor="start">32 B write</text>
+  <rect x="210" y="259" width="16" height="16" rx="0" fill="var(--violet)" />
+  <text x="236" y="274" font-size="24" fill="var(--violet)" font-weight="680" text-anchor="start">32 B read</text>
+  <text x="960" y="245" font-size="49" fill="var(--ink)" font-weight="800" text-anchor="end">−25.8%</text>
+  <text x="960" y="278" font-size="24" fill="var(--sub)" font-weight="600" text-anchor="end">64 B saved</text>
+  <text x="462" y="254" font-size="19" fill="var(--sub)" font-weight="550" text-anchor="start" class="mono">64 scalar ops in both</text>
 </svg>
