@@ -1,39 +1,39 @@
-<a href="https://r-m77.github.io/R-M77/"><picture><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/vision-compact.svg"><img src="assets/vision.svg" width="100%" alt="Armin Eshaghi · Embedded vision and ML systems. Try the interactive lens correction demo."></picture></a>
+<a href="https://r-m77.github.io/R-M77/?play=banner"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/hello-still.png"><img src="assets/hello.gif" width="100%" alt="Armin Eshaghi — AI/ML Systems Engineer. From models to machines."></picture></a>
 
-**[Demos](https://r-m77.github.io/R-M77/)** · [Résumé (PDF)](https://github.com/R-M77/Resume/blob/main/Resume_Armin_Eshaghi.pdf) · [Publications](https://github.com/R-M77/Resume/blob/main/Publications.md) · [LinkedIn](https://www.linkedin.com/in/armineshaghi)
+# Embedded vision and ML systems
 
-I’m Armin, a senior perception algorithm engineer in Toronto. At **indie Semiconductor**, I write embedded C libraries that correct camera images for automotive systems. I build Python tools to simulate camera views and check how closely simulated timings match measurements on a vision DSP.
+I build computer vision software for automotive edge processors at indie Semiconductor. I write image-correction libraries in C, simulate camera views in Python and measure how fast vision algorithms run on a DSP.
 
-[**Try the lens correction demo**](https://r-m77.github.io/R-M77/?play=lens) to see where each pixel in a straightened image comes from. Move the orange point from the center to a corner and watch how the sampling position changes.
+[Résumé](https://github.com/R-M77/Resume/blob/main/Resume_Armin_Eshaghi.pdf) · [Publications](https://github.com/R-M77/Resume/blob/main/Publications.md) · [LinkedIn](https://www.linkedin.com/in/armineshaghi) · [Lens demo](https://r-m77.github.io/R-M77/?play=lens)
 
-## [Gait analysis for fall detection](https://github.com/R-M77/gait-capture-demo)
+## [Vision-guided microsurgery](https://github.com/R-M77/Automated_Microsurgery)
 
-Which sensor reading goes with the frame where a foot hits the ground?
+Watch the green box on the right as the tool approaches the red target. For my M.A.Sc. at the University of Toronto, I developed methods to locate cell features in 3D and guide a micromanipulator. Each new microscope frame lets the controller check the tool’s position and correct its motion.
 
-At **Toronto Rehab (UHN)**, I built a capture system for fall-detection research in an elder care home. I networked cameras and RFID sensors, used hardware triggers to synchronize video, still images and sensor readings, and built Linux tools to organize the recordings for gait analysis in OpenCV.
+<a href="https://github.com/R-M77/Automated_Microsurgery"><picture><source media="(max-width: 550px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/control-loop-compact-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/control-loop-still.svg"><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/control-loop-compact.svg"><img src="assets/figures/control-loop.svg" width="640" alt="Microscope footage and feedback loop. The controller tracks position, corrects the tool’s motion, and checks the next frame."></picture></a>
 
-<a href="https://r-m77.github.io/R-M77/?play=gait"><picture><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/gait-capture-system-compact.svg"><img src="docs/figures/gait-capture-system.svg" width="100%" alt="Hardware triggers provide a shared timing reference. The capture system aligns camera and sensor data, organizes recordings and passes them to OpenCV for gait analysis."></picture></a>
+[Watch the 6-second clip](https://r-m77.github.io/R-M77/?play=clip) · [Read my first-author paper](https://www.inderscience.com/info/inarticle.php?artid=118413) · [Try the OpenCV tracker](https://github.com/R-M77/Automated_Microsurgery#try-template-matching)
 
-[Run the timing demo](https://github.com/R-M77/gait-capture-demo#run-it) with `python sync.py` from the project directory. It pairs four camera frames with motion samples from a **synthetic stride**. [See how missing samples are handled](https://github.com/R-M77/gait-capture-demo#use-the-timing-example).
+## [MLIR Cost Model Lab · Saving a tensor round trip](https://github.com/R-M77/mlir-cost-model-lab)
 
-## [What does one tensor cost to move?](https://github.com/R-M77/mlir-cost-model-lab)
+I built a Python cost model to trace where tensor programs move data. Here, a bias addition writes eight 32-bit values and ReLU reads them back. Fusing the operations saves 32 bytes each way, cutting **modeled memory traffic by 25.8%** for the same 64 scalar operations.
 
-I built **MLIR Cost Model Lab** to compare the work and memory traffic of different tensor execution plans. In this example, a bias addition writes eight 32-bit values and ReLU reads them back. Fusing those operations saves 32 bytes each way.
+<a href="https://github.com/R-M77/mlir-cost-model-lab"><picture><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/tensor-memory-traffic-compact.svg"><img src="docs/figures/tensor-memory-traffic.svg" width="724" alt="Bias add and ReLU write and read a 32-byte intermediate. The fused plan lowers modeled traffic from 248 to 184 bytes, with the same 64 scalar operations."></picture></a>
 
-<a href="https://r-m77.github.io/R-M77/?play=fusion"><picture><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/tensor-memory-traffic-compact.svg"><img src="docs/figures/tensor-memory-traffic.svg" width="100%" alt="Modeled traffic falls from 248 to 184 bytes when bias addition and ReLU are fused. Both plans count 64 scalar operations."></picture></a>
+[Run the example](https://github.com/R-M77/mlir-cost-model-lab#run-a-reproducible-example) · [Walk through the byte counts](https://gist.github.com/R-M77/d473a24becf85af5ce83941cb51230c2)
 
-[Compare the plans](https://github.com/R-M77/mlir-cost-model-lab#run-a-reproducible-example) with and without `--optimize`. Both count 64 scalar operations. The graph’s **modeled memory traffic drops 25.8%**, from 248 to 184 bytes. [Check the arithmetic by hand](https://gist.github.com/R-M77/d473a24becf85af5ce83941cb51230c2).
+## [Gait capture for fall-detection research](https://github.com/R-M77/gait-capture-demo)
 
-## [Robotic vision under the microscope](https://github.com/R-M77/Automated_Microsurgery)
+At Toronto Rehab (UHN), I built a capture system for an elder care home. I networked cameras and RFID sensors, used hardware triggers to synchronize video, still images and sensor readings, and built Linux tools to manage the recordings. I used OpenCV to extract gait measurements for fall-detection research.
 
-Watch the green box track the tool tip as it lines up with the red target. For my M.A.Sc. at the **University of Toronto**, I developed methods to locate cell features in 3D and tested a C++ controller that used each new frame to correct the tool’s motion.
+<a href="https://github.com/R-M77/gait-capture-demo"><picture><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/docs/figures/gait-capture-system-compact.svg"><img src="docs/figures/gait-capture-system.svg" width="724" alt="Networked cameras, RFID sensors, and hardware triggers feed synchronized capture and recording management. OpenCV analyzes gait for fall-detection research. Four synthetic frames illustrate how a camera timestamp maps to a knee angle."></picture></a>
 
-<a href="https://r-m77.github.io/R-M77/notes/microscope-feedback/"><picture><source media="(max-width: 550px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/control-loop-compact-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/control-loop-still.svg"><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/control-loop-compact.svg"><img src="assets/figures/control-loop.svg" width="640" alt="Microscope footage shows the tool approaching a target. Tracking, correcting motion and observing the next frame form the feedback loop."></picture></a>
+[Run the Python demo](https://github.com/R-M77/gait-capture-demo#run-it) to match four frames from a synthetic stride to motion samples. [See how it handles missing samples](https://github.com/R-M77/gait-capture-demo#use-the-timing-example).
 
-[Watch the six-second experiment](https://r-m77.github.io/R-M77/notes/microscope-feedback/) · [Read my first-author paper](https://www.inderscience.com/info/inarticle.php?artid=118413) · [Try the OpenCV tracker](https://github.com/R-M77/Automated_Microsurgery#try-template-matching)
+## [JetsonCast for older TVs](https://github.com/R-M77/JetsonCast)
 
-## [JetsonCast](https://github.com/R-M77/JetsonCast)
+My TV had HDMI but no YouTube app, so I turned an 8 GB Jetson Orin Nano into a receiver. VacuumTube handles playback. I built the Linux installer and audio setup, then tested casting from my phone with video and sound over the Jetson’s DisplayPort-to-HDMI connection.
 
-My TV had HDMI but no YouTube app. I turned a Jetson Orin Nano into a receiver, built the Linux installer and routed audio to the TV. VacuumTube handles playback. I tested casting from my phone with video and sound over a single DisplayPort-to-HDMI connection.
+<a href="https://github.com/R-M77/JetsonCast"><picture><source media="(max-width: 550px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/jetsoncast-compact-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/jetsoncast-still.svg"><source media="(max-width: 550px)" srcset="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/jetsoncast-compact.svg"><img src="https://raw.githubusercontent.com/R-M77/R-M77/main/assets/figures/jetsoncast.svg" width="640" alt="The public JetsonCast demo banner and casting path from the phone through a Jetson Orin Nano to the TV."></picture></a>
 
 [Watch the 27-second demo](https://r-m77.github.io/R-M77/?play=jetson) · [Set up a receiver on Ubuntu](https://github.com/R-M77/JetsonCast#quick-start)

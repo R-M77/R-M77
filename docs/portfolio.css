@@ -1,10 +1,10 @@
 :root {
   color-scheme: light dark;
-  --bg:#fdfcf8; --ink:#102529; --sub:#455a60; --line:#b2c7c3; --accent:#00665d;
+  --bg:#ffffff; --ink:#18231e; --sub:#495b53; --line:#bdcec2; --accent:#17672e;
   font: 17px/1.55 system-ui, sans-serif;
 }
 @media (prefers-color-scheme:dark) {
-  :root { --bg:#0c191d; --ink:#f2f5ef; --sub:#b8c8c8; --line:#395358; --accent:#9de6cf }
+  :root { --bg:#0d1117; --ink:#e6edf3; --sub:#b6c7bd; --line:#48574d; --accent:#92e798 }
 }
 * { box-sizing:border-box }
 body { max-width:69rem; padding:0 clamp(1rem, 4vw, 3rem) 3rem; margin:auto; background:var(--bg); color:var(--ink) }
@@ -18,7 +18,7 @@ header a, #projects a { text-decoration:none }
 main { display:grid; grid-template-columns:minmax(0,1fr) 13rem; gap:3rem; align-items:start; margin-top:2.5rem }
 #projects { grid-column:2; grid-row:1; border-left:1px solid var(--line); padding-left:1.3rem }
 #projects a { display:block; padding:.75rem .6rem; border-bottom:1px solid var(--line); color:var(--ink) }
-#projects a[aria-current] { background:#00655b; color:white; border-color:transparent }
+#projects a[aria-current] { background:#17672e; color:white; border-color:transparent }
 article { grid-column:1; grid-row:1; min-width:0 }
 h1, h2 { margin:0; line-height:1.1; text-wrap:balance; letter-spacing:-.04em }
 h1 { font-size:clamp(1.85rem,4vw,2.55rem) }
@@ -27,10 +27,10 @@ h2 { font-size:1.15rem; padding-bottom:1rem; color:var(--accent) }
 video, img { display:block; width:100%; height:auto; max-height:70vh; object-fit:contain }
 video { background:#071012 }
 .diagram img { max-height:none }
-.grids { display:grid; grid-template-columns:1fr 1fr; background:#06262d; color:#fdfcf8; padding:1.2rem .4rem; font-weight:650; text-align:center; border-radius:.4rem }
-.grids div + div { border-left:1px solid #396166 }
+.grids { display:grid; grid-template-columns:1fr 1fr; background:#0a160f; color:#ffffff; padding:1.2rem .4rem; font-weight:650; text-align:center; border-radius:.4rem }
+.grids div + div { border-left:1px solid #395943 }
 .grids svg { display:block; max-width:18rem; width:100%; margin:auto }
-.grids span { font: .92rem ui-monospace,monospace; color:#ade9ce }
+.grids span { font: .92rem ui-monospace,monospace; color:#92e798 }
 #corrected { cursor:crosshair; touch-action:none }
 .controls, #extras:not(:empty) { margin-top:1rem }
 input { flex:1; min-width:6rem; accent-color:var(--accent); cursor:pointer }

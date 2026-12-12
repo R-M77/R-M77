@@ -2,7 +2,7 @@
 
 ## Lens correction
 
-The responsive mastheads `vision.svg` and `vision-compact.svg` show the same
+The alternate lens illustrations `vision.svg` and `vision-compact.svg` show the same
 synthetic grid and point as the [interactive example](../docs/lens.js).
 The grid uses a single radial coefficient of 0.13. Both grids in the banner
 are scaled to the same outer width for legibility. The interactive version
@@ -14,7 +14,7 @@ Run `node --test tests/lens.test.js` from the repository root to check the
 mapping with Node.js 20 or newer. The math uses synthetic coordinates and
 does not depend on a specific camera or calibration file.
 
-## Earlier banner and research footage
+## Profile banner and research footage
 
 - `hello.gif`: Custom profile introduction using Armin Eshaghi's existing public GitHub avatar. The animation cycles through “AI/ML Systems Engineer” and “From models to machines” with typing, reading pauses, and deletion. No external animation service is required.
 - `hello-still.png`: Static alternative for visitors who prefer reduced motion.
@@ -37,7 +37,7 @@ Each diagram has desktop and compact layouts.
 | Figure | Source |
 | --- | --- |
 | `tensor-memory-traffic*.svg` | Read and write counts from the [matmul, bias add, and ReLU example](https://github.com/R-M77/mlir-cost-model-lab/blob/1897cea0bc73f615484ec030ac35c2d0295c31a7/examples/matmul_bias_relu.json). |
-| `gait-capture-system*.svg` | Schematic overview of the original research workflow. The [public Python example](https://github.com/R-M77/gait-capture-demo#run-it) demonstrates frame-to-sample timing with synthetic data. |
+| `gait-capture-system*.svg` | Schematic overview of the original research workflow. The [public Python example](https://github.com/R-M77/gait-capture-demo#run-it) provides the four synthetic poses, timestamps and knee angles shown below the workflow. The [stride model](https://github.com/R-M77/gait-capture-demo/blob/ea5c6bf5fd6c70b6c73ec5ebce3fe66ed96d8c96/gait.py) generates the poses. These samples are illustrative and contain no resident data. |
 
 ## Animated project figures
 

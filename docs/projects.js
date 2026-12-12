@@ -5,9 +5,9 @@ const items = {
   lens: {},
   gait: {
     title: "Matching frames to sensor readings",
-    intro: "At Toronto Rehab, I synchronized cameras and sensor readings for gait analysis. The Python example uses synthetic timestamps to show what happens when a motion sample is missing.",
+    intro: "At Toronto Rehab, I synchronized cameras and sensor readings for gait analysis. The four synthetic frames below pair camera timestamps with knee angles from the Python demo.",
     diagram: "gait-capture-system",
-    alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research.",
+    alt: "Networked cameras, RFID sensors and hardware triggers feed synchronized recording management and OpenCV analysis for fall-detection research. Four synthetic frames show knee flexion at quarter-second intervals.",
     repo: "gait-capture-demo#use-the-timing-example", action: "Try matching a frame in Python"
   },
   fusion: {
@@ -47,7 +47,7 @@ const items = {
     repo: "JetsonCast", links: [["Watch the demo", "?play=jetson"]]
   },
   banner: {
-    title: "Original profile animation", intro: "An earlier animated introduction to my engineering work.",
+    title: "Profile animation", intro: "Embedded vision, ML systems and robotics.",
     image: "hello", alt: "Armin Eshaghi, AI/ML systems engineer.", repo: "R-M77"
   }
 };
