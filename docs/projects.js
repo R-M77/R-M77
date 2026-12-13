@@ -30,10 +30,10 @@ const items = {
     repo: "Automated_Microsurgery", links: [["Watch the original clip", "?play=clip"]]
   },
   jetson: {
-    title: "Casting to an older TV",
-    intro: "I used a Jetson Orin Nano as a Linux receiver. My phone controls playback while VacuumTube runs on the Jetson, which sends video and sound to the TV.",
+    title: "YouTube on an older TV",
+    intro: "I connected a Jetson Orin Nano to my TV over HDMI. I can search and queue videos in the YouTube app on my phone while VacuumTube plays them on the TV and blocks ads. Ad blocking can change as YouTube updates.",
     video: jetson + "demo-landscape.mp4", repo: "JetsonCast#quick-start", action: "Set up a receiver on Ubuntu",
-    links: [["Vertical video", "?play=vertical"], ["Signal path", "?play=cast"]]
+    links: [["Vertical video", "?play=vertical"], ["How it works", "?play=cast"]]
   },
   vertical: {
     group: "jetson", title: "JetsonCast in portrait",
@@ -41,9 +41,9 @@ const items = {
     video: jetson + "demo-vertical.mp4", repo: "JetsonCast", links: [["Landscape video", "?play=jetson"]]
   },
   cast: {
-    group: "jetson", title: "How JetsonCast connects",
-    intro: "The phone sends commands over the network. The receiver handles playback and sends video and audio to the TV.",
-    figure: "jetsoncast", alt: "An illustrated phone controls a Jetson Orin Nano that sends video and audio to a TV over HDMI.",
+    group: "jetson", title: "Keep the TV you already own",
+    intro: "Cast from the YouTube app on your phone. VacuumTube handles playback and ad blocking on the Linux receiver. Your TV just needs an HDMI input. The “Ad blocked” message is an illustration.",
+    figure: "jetsoncast", alt: "The phone casts to a Jetson Orin Nano. The older HDMI TV shows a sunset and an illustrated Ad blocked message.",
     repo: "JetsonCast", links: [["Watch the demo", "?play=jetson"]]
   },
   banner: {

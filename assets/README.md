@@ -52,7 +52,7 @@ The README selects a static SVG companion when reduced motion is enabled. Compac
 | Figure | Source and meaning |
 | --- | --- |
 | `figures/control-loop*.svg` | The microscope filmstrip preserves the 36 frame durations of `microsurgery.gif`. The added bracket and chart show horizontal separation in source pixels. The animation holds the final frame for 2.4 seconds. |
-| `figures/jetsoncast*.svg` | An original illustration of phone controls, the Linux receiver and HDMI output. The board is schematic and the landscape is illustrative. The demo link opens the actual video. |
+| `figures/jetsoncast*.svg` | An original illustration of phone controls, the Linux receiver and HDMI output. The board, sunset and “Ad blocked” indicator are illustrations. VacuumTube provides YouTube playback and ad blocking on the Linux receiver. Results can change as YouTube changes. The demo link opens the actual video. |
 
 ### Measuring the overlay gap
 

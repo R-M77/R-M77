@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="358" viewBox="0 0 480 358" role="img" aria-labelledby="name desc">
-  <title id="name">Phone to TV</title>
-  <desc id="desc">A phone controls playback on a Jetson Orin Nano. It sends video and sound to an older TV over HDMI. The screens show an illustrated scene.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="494" viewBox="0 0 480 494" role="img" aria-labelledby="name desc">
+  <title id="name">Block YouTube ads on TV</title>
+  <desc id="desc">Cast from your phone to a Linux receiver. VacuumTube handles YouTube ad blocking and playback. An older TV receives the picture and sound over HDMI. The ad indicator is illustrative.</desc>
   <style>
 :root{color-scheme:light dark;--paper:#fff;--ink:#232323;--sub:#565653;--rule:#d6d6d1;--coral:#ce422c;--amber:#b57000;--violet:#8546ae;--mint:#177a50}
 @media(prefers-color-scheme:dark){:root{--paper:#0d1117;--ink:#f2f1eb;--sub:#bdbdb7;--rule:#444445;--coral:#ff8873;--amber:#fac253;--violet:#d7a3ff;--mint:#90e0ad}}
@@ -9,7 +9,7 @@ text{font-family:system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums
 </style>
   <rect x="0" y="7" width="50" height="35" rx="0" fill="var(--ink)" />
   <text x="25" y="32" font-size="23" fill="var(--paper)" font-weight="760" text-anchor="middle" class="mono">04</text>
-  <text x="65" y="34" font-size="25" fill="var(--ink)" font-weight="760" text-anchor="start">Phone to TV</text>
+  <text x="65" y="34" font-size="25" fill="var(--ink)" font-weight="760" text-anchor="start">Block YouTube ads on TV</text>
   <rect x="456" y="13" width="8" height="8" rx="0" fill="var(--amber)" />
   <rect x="464" y="21" width="8" height="8" rx="0" fill="var(--amber)" />
   <rect x="472" y="29" width="8" height="8" rx="0" fill="var(--amber)" />
@@ -492,8 +492,8 @@ text{font-family:system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums
       </g>
     </g>
   </defs>
-  <g transform="translate(0 76) scale(0.5)">
-    <g transform="translate(8 0) scale(1)">
+  <g transform="translate(0 76) scale(0.78)">
+    <g transform="translate(22 0) scale(1)">
       <rect x="0" y="0" width="115" height="197" rx="16" fill="var(--ink)" />
       <rect x="5" y="5" width="105" height="187" rx="12" fill="var(--paper)" />
       <rect x="42" y="12" width="31" height="5" rx="2" fill="var(--ink)" />
@@ -508,16 +508,18 @@ text{font-family:system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums
       <rect x="84" y="127" width="6" height="25" rx="0" fill="var(--ink)" />
       <rect x="36" y="177" width="43" height="5" rx="2" fill="var(--ink)" />
     </g>
-    <path d="M144 84q24 22 0 44" stroke="var(--amber)" stroke-width="7" fill="none" stroke-linejoin="round">
-      <animate attributeName="opacity" values=".27;1;1;.27;.27" keyTimes="0;.13;.25;.42;1" dur="3s" begin="0.0s" repeatCount="indefinite" />
-    </path>
-    <path d="M164 70q40 36 0 72" stroke="var(--amber)" stroke-width="7" fill="none" stroke-linejoin="round">
-      <animate attributeName="opacity" values=".27;1;1;.27;.27" keyTimes="0;.13;.25;.42;1" dur="3s" begin="0.22s" repeatCount="indefinite" />
-    </path>
-    <path d="M184 56q56 50 0 100" stroke="var(--amber)" stroke-width="7" fill="none" stroke-linejoin="round">
-      <animate attributeName="opacity" values=".27;1;1;.27;.27" keyTimes="0;.13;.25;.42;1" dur="3s" begin="0.44s" repeatCount="indefinite" />
-    </path>
-    <g transform="translate(252 41) scale(1)">
+    <g transform="translate(37 0) scale(1)">
+      <path d="M144 84q24 22 0 44" stroke="var(--amber)" stroke-width="7" fill="none" stroke-linejoin="round">
+        <animate attributeName="opacity" values=".27;1;1;.27;.27" keyTimes="0;.13;.25;.42;1" dur="3s" begin="0.0s" repeatCount="indefinite" />
+      </path>
+      <path d="M164 70q40 36 0 72" stroke="var(--amber)" stroke-width="7" fill="none" stroke-linejoin="round">
+        <animate attributeName="opacity" values=".27;1;1;.27;.27" keyTimes="0;.13;.25;.42;1" dur="3s" begin="0.22s" repeatCount="indefinite" />
+      </path>
+      <path d="M184 56q56 50 0 100" stroke="var(--amber)" stroke-width="7" fill="none" stroke-linejoin="round">
+        <animate attributeName="opacity" values=".27;1;1;.27;.27" keyTimes="0;.13;.25;.42;1" dur="3s" begin="0.44s" repeatCount="indefinite" />
+      </path>
+    </g>
+    <g transform="translate(303 25) scale(1.12)">
       <path d="M0 105L25 28H224L245 105V134H0Z" fill="#242326" stroke="var(--ink)" stroke-width="3" />
       <path d="M2 101L26 30H222L243 101Z" fill="#464943" />
       <circle cx="17" cy="91" r="7" fill="#d7b673" />
@@ -569,31 +571,40 @@ text{font-family:system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums
       <circle cx="14" cy="115" r="5" fill="#99d5a0" />
       <circle cx="221" cy="115" r="5" fill="#99d5a0" />
     </g>
-    <path d="M495 118H639" stroke="var(--violet)" stroke-width="7" fill="none" stroke-linejoin="round" />
-    <rect x="497" y="106" width="24" height="24" rx="2" fill="var(--paper)" stroke="var(--violet)" stroke-width="4" />
-    <rect x="612" y="106" width="24" height="24" rx="2" fill="var(--paper)" stroke="var(--violet)" stroke-width="4" />
-    <rect x="522" y="113" width="12" height="10" rx="0" fill="var(--violet)">
-      <animate attributeName="x" values="522;522;597;597" keyTimes="0;.36;.75;1" dur="3s" repeatCount="indefinite" />
-    </rect>
-    <g transform="translate(636 1) scale(1)">
-      <rect x="0" y="0" width="320" height="184" rx="3" fill="#242326" stroke="var(--ink)" stroke-width="2" />
-      <svg x="7" y="5" width="306" height="172.125" viewBox="0 0 128 72" overflow="hidden">
-        <use href="#landscape" />
-      </svg>
-      <rect x="133" y="184" width="54" height="11" rx="0" fill="var(--ink)" />
-      <rect x="77" y="194" width="166" height="6" rx="0" fill="var(--ink)" />
-    </g>
   </g>
-  <text x="33" y="206" font-size="21" fill="var(--ink)" font-weight="670" text-anchor="middle">Phone</text>
-  <text x="187" y="206" font-size="21" fill="var(--ink)" font-weight="670" text-anchor="middle">Jetson</text>
-  <text x="397" y="206" font-size="21" fill="var(--ink)" font-weight="670" text-anchor="middle">TV</text>
-  <path d="M0 230H480" stroke="var(--rule)" stroke-width="2" fill="none" stroke-linejoin="round" />
-  <text x="0" y="273" font-size="21" fill="var(--amber)" font-weight="550" text-anchor="start" class="mono">Cast</text>
-  <text x="128" y="273" font-size="21" fill="var(--ink)" font-weight="550" text-anchor="start">Phone</text>
-  <path d="M226 266h93m-10 -7l10 7 -10 7" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linejoin="round" />
-  <text x="361" y="273" font-size="21" fill="var(--ink)" font-weight="550" text-anchor="start">Jetson</text>
-  <text x="0" y="328" font-size="21" fill="var(--violet)" font-weight="550" text-anchor="start" class="mono">HDMI</text>
-  <text x="128" y="328" font-size="21" fill="var(--ink)" font-weight="550" text-anchor="start">Jetson</text>
-  <path d="M226 321h93m-10 -7l10 7 -10 7" stroke="var(--violet)" stroke-width="3" fill="none" stroke-linejoin="round" />
-  <text x="361" y="328" font-size="21" fill="var(--ink)" font-weight="550" text-anchor="start">TV</text>
+  <text x="166" y="111" font-size="21" fill="var(--amber)" font-weight="550" text-anchor="middle" class="mono">Cast</text>
+  <path d="M345 265V303" stroke="var(--violet)" stroke-width="5" fill="none" stroke-linejoin="round" />
+  <rect x="335" y="291" width="20" height="14" rx="1" fill="var(--paper)" stroke="var(--violet)" stroke-width="3" />
+  <text x="325" y="289" font-size="19" fill="var(--violet)" font-weight="550" text-anchor="end" class="mono">HDMI</text>
+  <g transform="translate(168 305) scale(0.94)">
+    <rect x="0" y="0" width="320" height="184" rx="3" fill="#242326" stroke="var(--ink)" stroke-width="2" />
+    <svg x="7" y="5" width="306" height="172.125" viewBox="0 0 128 72" overflow="hidden">
+      <use href="#landscape" />
+    </svg>
+    <g transform="translate(18 15) scale(1)" id="ad-card" opacity="0">
+      <rect x="0" y="0" width="58" height="38" rx="4" fill="#ffefc3" stroke="#231d1c" stroke-width="3" />
+      <text x="29" y="28" font-size="26" fill="#211b19" font-weight="800" text-anchor="middle" class="mono">AD</text>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.17;.28;.46;1" dur="6s" calcMode="discrete" repeatCount="indefinite" />
+    </g>
+    <g transform="translate(47 34) scale(1)" id="ad-stop" opacity="0">
+      <circle cx="0" cy="1" r="26" fill="none" stroke="#281f1f" stroke-width="9" />
+      <path d="M-18 20L18 -18" stroke="#281f1f" stroke-width="9" fill="none" stroke-linejoin="round" />
+      <circle cx="0" cy="1" r="26" fill="none" stroke="#ff634a" stroke-width="5" />
+      <path d="M-18 20L18 -18" stroke="#ff634a" stroke-width="5" fill="none" stroke-linejoin="round" />
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.17;.28;.46;1" dur="6s" calcMode="discrete" repeatCount="indefinite" />
+    </g>
+    <g transform="translate(16 13) scale(1)" id="ad-notice">
+      <rect x="0" y="0" width="168" height="36" rx="4" fill="#241d20" opacity="0.96" />
+      <path d="M8 16h5v4h4v-4h4v-4h4V8h6v7h-4v4h-4v4h-4v4h-5v-4h-4v-3H8Z" fill="#90ecad" />
+      <text x="39" y="25" font-size="20" fill="#fff9ec" font-weight="700" text-anchor="start" class="mono">Ad blocked</text>
+      <animate attributeName="opacity" values="1;0;0;1;1" keyTimes="0;.17;.28;.46;1" dur="6s" calcMode="discrete" repeatCount="indefinite" />
+    </g>
+    <rect x="133" y="184" width="54" height="11" rx="0" fill="var(--ink)" />
+    <rect x="77" y="194" width="166" height="6" rx="0" fill="var(--ink)" />
+  </g>
+  <text x="62" y="255" font-size="22" fill="var(--ink)" font-weight="670" text-anchor="middle">Phone</text>
+  <text x="345" y="255" font-size="22" fill="var(--ink)" font-weight="670" text-anchor="middle">Jetson Orin Nano</text>
+  <text x="4" y="372" font-size="25" fill="var(--ink)" font-weight="750" text-anchor="start">Older TV</text>
+  <text x="4" y="406" font-size="21" fill="var(--sub)" font-weight="550" text-anchor="start">No smart</text>
+  <text x="4" y="433" font-size="21" fill="var(--sub)" font-weight="550" text-anchor="start">apps needed</text>
 </svg>
